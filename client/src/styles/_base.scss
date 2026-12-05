@@ -1,0 +1,132 @@
+// ============================================================
+// _base.scss : הגדרות בסיס לכל האתר
+// פונטים, איפוס, כיוון RTL, וסגנון ברירת מחדל לתגיות.
+// כאן אין עיצוב של מסך מסוים, רק מה שמשותף לכולם.
+// ============================================================
+
+// ---------- פונטים (הקבצים ב-public/assets/fonts) ----------
+@font-face {
+  font-family: 'Heebo';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/heebo-hebrew-400-normal.woff2') format('woff2');
+  unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Heebo';
+  font-weight: 500;
+  font-display: swap;
+  src: url('/assets/fonts/heebo-hebrew-500-normal.woff2') format('woff2');
+  unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Heebo';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/heebo-hebrew-700-normal.woff2') format('woff2');
+  unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Heebo';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/assets/fonts/heebo-hebrew-800-normal.woff2') format('woff2');
+  unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Heebo';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/heebo-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+2000-206F,U+2212;
+}
+@font-face {
+  font-family: 'Heebo';
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/heebo-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+2000-206F,U+2212;
+}
+@font-face {
+  font-family: 'Heebo';
+  font-weight: 800;
+  font-display: swap;
+  src: url('/assets/fonts/heebo-latin-800-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+2000-206F,U+2212;
+}
+@font-face {
+  font-family: 'Secular One';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/secular-one-hebrew-400-normal.woff2') format('woff2');
+  unicode-range: U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;
+}
+@font-face {
+  font-family: 'Secular One';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/assets/fonts/secular-one-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+2000-206F;
+}
+
+// ---------- איפוס ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+// ---------- גוף הדף ----------
+body {
+  direction: rtl;
+  font-family:  var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ---------- כותרות ----------
+h1,
+h2,
+h3 {
+  font-family:  var(--font-display);
+  font-weight:  400;
+  color: var(--forest-900);
+  line-height: 1.2;
+}
+
+// ---------- כפתורים, שדות וקישורים ----------
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+a {
+  color: var(--forest-700);
+}
+
+// ---------- איקונים מתוך sprite.svg ----------
+.ic {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
