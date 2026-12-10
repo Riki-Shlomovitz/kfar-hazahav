@@ -1,0 +1,71 @@
+{
+  "coins": 90,
+  "level": 1,
+  "xp": 0,
+
+  "inventory": {
+    "corn": 2,
+    "wheat": 3,
+    "peanut": 2,
+    "cornmeal": 1,
+    "flour": 2,
+    "milk": 3,
+    "eggs": 2,
+    "feed": 3,
+    "yogurt": 1,
+    "seed_corn": 6,
+    "seed_wheat": 6,
+    "seed_peanut": 4
+  },
+
+  "plots": {
+    "corn": [
+      -30000, -30000, -30000, -30000, -30000, -30000,
+      -10000, -10000, -5000, -5000,
+      null, null, null, null, null, null, null, null, null, null
+    ],
+    "wheat": [
+      -20000, -20000, -20000, -20000,
+      -8000, -8000, -8000, -3000, -3000, -3000,
+      null, null, null, null, null, null, null, null, null, null
+    ],
+    "peanut": [
+      -30000, -30000, -30000, -30000,
+      -12000, -12000, -5000,
+      null, null, null, null, null
+    ]
+  },
+
+  "jobs": {
+    "mill": [],
+    "bakery": [],
+    "dairy": [
+      { "recipeIndex": 0, "startedAt": -40000, "finishesAt": -30000, "notified": false }
+    ],
+    "factory": [],
+    "barn": [
+      { "recipeIndex": 0, "startedAt": -44000, "finishesAt": -30000, "notified": false }
+    ],
+    "goats": [],
+    "coop": []
+  },
+
+  "orders": [
+    { "id": "o1", "customer": "חנות הממתקים", "items": { "snack": 2 }, "coins": 110, "xp": 37 },
+    { "id": "o2", "customer": "בית הספר", "items": { "yogurt": 2, "bread": 1 }, "coins": 80, "xp": 27 },
+    { "id": "o3", "customer": "המכולת", "items": { "popcorn": 2 }, "coins": 45, "xp": 15 }
+  ],
+
+  "nextOrderAt": 180000,
+  "ordersPaused": false,
+  "pausedLeftMs": 0,
+
+  "stats": {
+    "sown": 0,
+    "harvested": 0,
+    "produced": 0,
+    "sold": 0,
+    "delivered": 0,
+    "revenueByDay": {}
+  }
+}
