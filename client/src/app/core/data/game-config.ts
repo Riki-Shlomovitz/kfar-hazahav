@@ -1,8 +1,16 @@
+/*
+ * game-config.ts
+ * נתוני המשחק הקבועים: פריטים, שדות, מבנים, מתכונים, לקוחות והזמנות אפשריות.
+ * הקובץ מכיל נתונים בלבד. הלוגיקה (למשל "מי מייצר פריט") יושבת ב-Services.
+ * מיקום: client/src/app/core/data/game-config.ts
+ */
+
 import { Item, ItemId } from '../models/item.model';
 import { Crop, CropId } from '../models/crop.model';
 import { Building, BuildingId } from '../models/building.model';
 
 /* ---------- פריטים ---------- */
+/* price = מחיר מכירה, buy = מחיר קנייה (רק לפריטים שאפשר לקנות) */
 export const ITEMS: Record<ItemId, Item> = {
   corn:        { name: 'תירס',        icon: 'i-corn',        price: 4 },
   wheat:       { name: 'חיטה',        icon: 'i-wheat',       price: 3 },
@@ -27,6 +35,7 @@ export const ITEMS: Record<ItemId, Item> = {
 };
 
 /* ---------- שדות ---------- */
+/* growSeconds = זמן גידול, yieldPerPlot = יבול לחלקה, x/y = מיקום על המפה, width/depth = רוחב ועומק בחלקות */
 export const CROPS: Record<CropId, Crop> = {
   corn: {
     name: 'שדה התירס', shortName: 'תירס', item: 'corn', seed: 'seed_corn',
@@ -46,6 +55,7 @@ export const CROPS: Record<CropId, Crop> = {
 };
 
 /* ---------- מבנים ומתכונים ---------- */
+/* במתכון: output = מוצר, amount = כמות, inputs = חומרי גלם וכמויות, seconds = זמן ייצור */
 export const BUILDINGS: Record<BuildingId, Building> = {
   mill: {
     name: 'הטחנה', icon: 'i-flour',
@@ -118,3 +128,33 @@ export const ORDER_POOL: readonly ItemId[][] = [
   ['eggs', 'milk'], ['yogurt', 'bread'], ['popcorn', 'snack'], ['cheese', 'bread'],
   ['cornbread', 'yogurt'], ['corn', 'wheat']
 ];
+
+/* ---------- חוקי המשחק ---------- */
+/* כל המספרים של חוקי המשחק במקום אחד. משנים כאן, בלי לגעת בקוד */
+export const GAME_RULES = {
+  /* שדות */
+  sproutUntil: 0.35,            // עד 35% מזמן הגידול החלקה מוצגת כנבט
+  seedPacks: [5, 10],           // כפתורי קניית זרעים: 5+ ו-10+
+
+  /* ייצור */
+  maxJobsPerBuilding: 3,        // עד 3 עבודות בתור בכל מבנה
+
+  /* ניסיון ורמות */
+  xpPerHarvest: 1,              // נקודות ניסיון לקציר חלקה
+  xpPerCollect: 3,              // נקודות ניסיון לאיסוף עבודת ייצור
+  levelBaseXp: 40,              // מעבר רמה דורש: levelBaseXp + levelStepXp × רמה
+  levelStepXp: 35,
+  levelUpBonusCoins: 25,        // בונוס מטבעות בכל עליית רמה
+
+  /* הזמנות */
+  maxOrders: 4,                 // מקסימום הזמנות פתוחות בלוח
+  orderDelayMinutes: [3, 5, 7], // הזמן עד ההזמנה הבאה נבחר באקראי מתוך הרשימה
+  emptyBoardDelayMinutes: 1,    // כשהלוח ריק, ההזמנה הבאה מגיעה תוך דקה
+  orderCoinsMultiplier: 1.35,   // שכר = שווי המוצרים × 1.35
+  orderCoinsRoundTo: 5,         // השכר מעוגל לכפולה של 5
+  orderXpShare: 1 / 3,          // ניסיון = שליש מהשכר
+  orderMinXp: 5,                // ולפחות 5 נקודות
+  expensiveItemPrice: 35,       // מוצר שמחירו 35 ומעלה מבוקש בכמות 1 עד 2
+  expensiveMaxQty: 2,
+  regularMaxQty: 3              // שאר המוצרים: כמות 1 עד 3
+} as const;
