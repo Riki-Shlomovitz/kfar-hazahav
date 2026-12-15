@@ -1,5 +1,5 @@
 export interface User {
-  id: number;
+  id: string;   // המזהה מ-MongoDB, למשל '65a1f...'
   name: string;
   email: string;
 }

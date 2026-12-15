@@ -1,0 +1,16 @@
+<h1>דף נחיתה</h1>
+<!-- זמני: בדיקת שלב 3. יימחק בשלב 4 -->
+<section>
+  <p>
+    מצב: {{ auth.isLoggedIn() ? 'מחוברת (' + auth.user()?.name + ')' : 'לא מחוברת' }}
+  </p>
+  <button (click)="auth.logout()">יציאה</button>
+  <p>
+    <a routerLink="/village">כפר</a> ·
+    <a routerLink="/village/bakery">מאפייה</a> ·
+    <a routerLink="/stats">סטטיסטיקה</a> ·
+    <a routerLink="/login">כניסה</a> ·
+    <a routerLink="/register">הרשמה</a> ·
+    <a routerLink="/foo">כתובת שלא קיימת</a>
+  </p>
+</section>
