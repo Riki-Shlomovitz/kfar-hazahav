@@ -1,0 +1,150 @@
+// עיצוב פאנל השדה, לפי הדמו. הצבעים והצללים מגיעים מ-_tokens.scss
+:host { display: block; user-select: none; }
+
+h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 18px 0 10px;
+  font-size: 17px;
+
+  small { font: 500 13px var(--font-body); color: var(--ink-3); }
+}
+
+// שלוש קוביות המספרים
+.st3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+
+  div { padding: 10px; text-align: center; background: var(--cream); border-radius: 14px; }
+  b { display: block; font: 26px/1 var(--font-display); color: var(--forest-800); }
+  span { font-size: 13px; font-weight: 600; color: var(--ink-3); }
+  .hot { background: linear-gradient(180deg, #FFF6D6, #FCE9A8); }
+}
+
+// כרטיסי הכלים
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.tool {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 10px 12px;
+  text-align: center;
+  background: #fff;
+  border: 2px dashed #D9C9A0;
+  border-radius: 20px;
+  cursor: grab;
+  touch-action: none;
+  transition: .18s var(--ease);
+
+  &:hover {
+    border-color: var(--leaf-500);
+    background: var(--leaf-100);
+    box-shadow: var(--sh-2);
+    transform: translateY(-3px) rotate(-1deg);
+  }
+  &:active { cursor: grabbing; }
+  &.off { opacity: .45; cursor: not-allowed; }
+
+  b { font-size: 15px; }
+  small { font-size: 12px; color: var(--ink-3); }
+}
+
+.tool-i { width: 58px; height: 58px; }
+
+.cnt {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 15px;
+  background: var(--forest-600);
+  color: #fff;
+  font-weight: 800;
+
+  &.hot { background: var(--wheat-500); color: #3B2A02; }
+}
+
+// קניית זרעים
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: var(--cream);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  font-weight: 600;
+
+  > span { flex: 1; min-width: 100px; }
+}
+
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+// כפתורים
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--forest-600), var(--forest-700));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(36, 90, 51, .28);
+  transition: .15s;
+
+  &:hover:enabled { transform: translateY(-2px); }
+  &:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+  &.sm { height: 36px; font-size: 14px; border-radius: 11px; }
+  &.gold { background: linear-gradient(180deg, #F7D774, #E4A927); color: #3B2A02; }
+  &.ghost {
+    background: #fff;
+    color: var(--forest-800);
+    border: 1.5px solid var(--line);
+    box-shadow: none;
+  }
+
+  .ic { width: 16px; height: 16px; }
+}
+
+// לאן היבול הולך
+.uses { display: grid; gap: 8px; }
+
+.use {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover { border-color: var(--leaf-500); background: var(--leaf-100); }
+
+  .arr { width: 14px; height: 14px; color: var(--wheat-600); }
+  .out { width: 30px; height: 30px; }
+}
+
+.u-in { font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.u-t { display: flex; flex-direction: column; line-height: 1.2; }
+.u-t small { font-size: 12px; color: var(--ink-3); }
+
+.tip { margin-top: 14px; font-size: 13px; color: var(--ink-3); }

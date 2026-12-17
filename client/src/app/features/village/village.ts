@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, ViewChild, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { isPlaceId } from '../../core/models/place.model';
 import { CameraService } from '../../core/services/camera.service';
@@ -29,7 +29,7 @@ export class Village implements OnInit {
   protected readonly gameState = inject(GameStateService);
 
   /** גישה לרכיב המפה מתוך הקוד (בשביל הטרקטור) */
-  private readonly map = viewChild.required(IsoMap);
+  @ViewChild(IsoMap) private map!: IsoMap;
 
   /** טוענים את הכפר מהשרת כשנכנסים למסך */
   ngOnInit(): void {
@@ -40,7 +40,7 @@ export class Village implements OnInit {
   protected onTargetClick(id: string): void {
     // הטרקטור הוא לא מקום עם פאנל: הוא רק צופר ומציע ללכת לשדה
     if (id === 'tractor') {
-      this.map().honk('tractor');
+      this.map.honk('tractor');
       this.toast.show('הטרקטור מחכה ליד השדות. בחרו שדה לעבודה', 'info', {
         label: 'לשדה התירס',
         run: () => this.router.navigate(['/village', 'field-corn'])

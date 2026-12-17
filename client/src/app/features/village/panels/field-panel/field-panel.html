@@ -1,6 +1,57 @@
-<p>השדה: {{ crop }}</p>
-<p>בשלות: {{ ripe() }} | גדלות: {{ growing() }} | פנויות: {{ empty() }}</p>
-<button type="button" (click)="sowAll()" [disabled]="empty() === 0">זריעה בכל הפנויות</button>
-<button type="button" (click)="harvestAll()" [disabled]="ripe() === 0">קציר הכל</button>
-<button type="button" (click)="buySeeds(5)">+5 זרעים ({{ seedPrice() * 5 }} מטבעות)</button>
-<button type="button" (click)="buySeeds(10)">+10 זרעים ({{ seedPrice() * 10 }} מטבעות)</button>
+<!-- 1. שלוש קוביות: כמה חלקות בשלות, גדלות ופנויות -->
+<div class="st3">
+  <div [class.hot]="ripe() > 0"><b>{{ ripe() }}</b><span>בשלות</span></div>
+  <div><b>{{ growing() }}</b><span>גדלות</span></div>
+  <div><b>{{ empty() }}</b><span>פנויות</span></div>
+</div>
+
+<!-- 2. כלים לגרירה -->
+<h3>כלים <small>גררו אל החלקות</small></h3>
+<div class="tools">
+  <div class="tool" appToolDrag="sow" [toolIcon]="seedIcon()" [toolOff]="seeds() === 0"
+       [class.off]="seeds() === 0" (overPlot)="useTool($event)">
+    <svg class="tool-i" aria-hidden="true"><use [attr.href]="'assets/icons/sprite.svg#' + seedIcon()" /></svg>
+    <b>שק זרעים</b>
+    <span class="cnt">{{ seeds() }}</span>
+    <small>על חלקות פנויות</small>
+  </div>
+  <div class="tool" appToolDrag="harvest" toolIcon="i-sickle" [toolOff]="ripe() === 0"
+       [class.off]="ripe() === 0" (overPlot)="useTool($event)">
+    <svg class="tool-i" aria-hidden="true"><use href="assets/icons/sprite.svg#i-sickle" /></svg>
+    <b>מגל</b>
+    <span class="cnt" [class.hot]="ripe() > 0">{{ ripe() }}</span>
+    <small>על חלקות בשלות</small>
+  </div>
+</div>
+
+<!-- 3. קניית זרעים -->
+<div class="buy">
+  <span>קניית זרעים</span>
+  <button type="button" class="btn sm" (click)="buySeeds(5)">
+    +5 · <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-coin" /></svg>{{ seedPrice() * 5 }}
+  </button>
+  <button type="button" class="btn sm" (click)="buySeeds(10)">
+    +10 · <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-coin" /></svg>{{ seedPrice() * 10 }}
+  </button>
+</div>
+
+<!-- 4. פעולות מהירות -->
+<div class="row2">
+  <button type="button" class="btn ghost" (click)="sowAll()" [disabled]="empty() === 0">זריעה בכל הפנויות</button>
+  <button type="button" class="btn gold" (click)="harvestAll()" [disabled]="ripe() === 0">קציר הכל</button>
+</div>
+
+<!-- 5. לאן היבול הולך -->
+<h3>{{ title() }}</h3>
+<div class="uses">
+  @for (target of targets(); track target.product) {
+    <a class="use" [routerLink]="['/village', target.id]">
+      <span class="u-in">×{{ target.qty }}</span>
+      <svg class="ic arr" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow" /></svg>
+      <svg class="out" aria-hidden="true"><use [attr.href]="'assets/icons/sprite.svg#' + target.icon" /></svg>
+      <span class="u-t"><b>{{ target.product }}</b><small>{{ target.building }}</small></span>
+    </a>
+  }
+</div>
+
+<p class="tip">אפשר גם ללחוץ על חלקה במפה ולגרור את העכבר על חלקות נוספות.</p>

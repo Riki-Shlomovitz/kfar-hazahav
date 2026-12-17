@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { DomSanitizer } from '@angular/platform-browser';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges, inject } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { CropId, PlotStage } from '../../../../core/models/crop.model';
 import { cropArt, soilArt } from '../art/plants';
 
@@ -16,37 +16,39 @@ import { cropArt, soilArt } from '../art/plants';
 @Component({
   selector: 'g[app-plot]',
   template: `
-    <svg:g [innerHTML]="soil()"></svg:g>
-    <svg:g class="crop" [innerHTML]="plants()"></svg:g>
+    <svg:g [innerHTML]="soil"></svg:g>
+    <svg:g class="crop" [innerHTML]="plants"></svg:g>
   `,
   host: {
     class: 'plot',
-    '[attr.data-plot]': 'crop() + ":" + index()',
-    '[attr.data-st]': 'stage()'
+    '[attr.data-plot]': 'crop + ":" + index',
+    '[attr.data-st]': 'stage'
   },
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class FieldPlot {
+export class FieldPlot implements OnChanges {
   private readonly sanitizer = inject(DomSanitizer);
 
   /* ---------- Inputs ---------- */
-  readonly crop = input.required<CropId>();
-  readonly index = input.required<number>();
-  readonly x = input.required<number>();
-  readonly y = input.required<number>();
-  readonly stage = input<PlotStage>('empty');
+  @Input({ required: true }) crop!: CropId;
+  @Input({ required: true }) index!: number;
+  @Input({ required: true }) x!: number;
+  @Input({ required: true }) y!: number;
+  @Input() stage: PlotStage = 'empty';
 
   /* ---------- ציור ---------- */
   /*
    * הציור הוא מחרוזת SVG שאנחנו בנינו בעצמנו, ולכן בטוח להציג אותה.
    * bypassSecurityTrustHtml אומר לאנגולר לא לנקות אותה (בלי זה אנגולר מוחק תגיות SVG).
    */
+  soil: SafeHtml = '';
+  plants: SafeHtml = '';
 
-  /** האדמה תלויה רק במיקום, ולכן מחושבת פעם אחת */
-  readonly soil = computed(() => this.sanitizer.bypassSecurityTrustHtml(soilArt(this.x(), this.y())));
-
-  /** הצמחים מחושבים מחדש רק כששלב הגידול משתנה */
-  readonly plants = computed(() =>
-    this.sanitizer.bypassSecurityTrustHtml(cropArt(this.crop(), this.stage(), this.x(), this.y()))
-  );
+  /** רץ כשמשתנה Input. האדמה תלויה רק במיקום, והצמחים גם בשלב הגידול */
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['x'] || changes['y']) {
+      this.soil = this.sanitizer.bypassSecurityTrustHtml(soilArt(this.x, this.y));
+    }
+    this.plants = this.sanitizer.bypassSecurityTrustHtml(cropArt(this.crop, this.stage, this.x, this.y));
+  }
 }

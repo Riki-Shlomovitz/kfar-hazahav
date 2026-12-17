@@ -1,6 +1,6 @@
 import {
-  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewEncapsulation,
-  computed, inject, output, viewChild
+  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, NgZone, OnDestroy, OnInit, Output,
+  ViewChild, ViewEncapsulation, computed, inject
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CROPS } from '../../../../core/data/game-config';
@@ -8,6 +8,7 @@ import { CropId, PlotStage } from '../../../../core/models/crop.model';
 import { CameraService } from '../../../../core/services/camera.service';
 import { FieldService } from '../../../../core/services/field.service';
 import { InteractionService } from '../../../../core/services/interaction.service';
+import { Tool, plotFrom } from '../../../../core/models/tool.model';
 import { P } from '../iso';
 import { getVillage } from '../art/world';
 import { AnimalKind, animalArt, cloud } from '../art/animals';
@@ -57,7 +58,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 })
 export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   /** לחיצה על מקום במפה. שולחת את המזהה שלו (למשל 'mill' או 'field-corn') */
-  readonly targetClick = output<string>();
+  @Output() readonly targetClick = new EventEmitter<string>();
 
   /* ---------- Services ---------- */
   protected readonly camera = inject(CameraService);
@@ -68,9 +69,9 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   private readonly sanitizer = inject(DomSanitizer);
 
   /* ---------- אלמנטים מהתבנית ---------- */
-  private readonly svgRef = viewChild.required<ElementRef<SVGSVGElement>>('svg');
-  private readonly cloudsRef = viewChild.required<ElementRef<SVGGElement>>('clouds');
-  private readonly shadowsRef = viewChild.required<ElementRef<SVGGElement>>('cloudShadows');
+  @ViewChild('svg') private svgRef!: ElementRef<SVGSVGElement>;
+  @ViewChild('clouds') private cloudsRef!: ElementRef<SVGGElement>;
+  @ViewChild('cloudShadows') private shadowsRef!: ElementRef<SVGGElement>;
 
   /* ---------- הכפר ---------- */
   protected readonly world = getVillage();
@@ -98,6 +99,8 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   private sortTimer = 0;
   private down: PointerDown | null = null;
   private hoveredId: string | null = null;
+  /** הכלי שפועל בזמן צביעה ישירה על המפה, או null */
+  private painting: Tool | null = null;
   /** מאפשר להסיר את כל מאזיני האירועים בבת אחת ב-ngOnDestroy */
   private readonly listeners = new AbortController();
   private readonly reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,7 +123,7 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     this.spawnAnimals();
     this.spawnClouds();
-    if (this.reduceMotion) this.svgRef().nativeElement.pauseAnimations();
+    if (this.reduceMotion) this.svgRef.nativeElement.pauseAnimations();
     this.zone.runOutsideAngular(() => this.listen());
   }
 
@@ -164,16 +167,30 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   /* ---------- עכבר ---------- */
 
   private listen(): void {
-    const svg = this.svgRef().nativeElement;
+    const svg = this.svgRef.nativeElement;
     const opts = { signal: this.listeners.signal };
 
     svg.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
+      // לחיצה על חלקה פנויה או בשלה בשדה הפתוח: מתחילים לזרוע או לקצור, ולא מזיזים את המפה
+      const plot = plotFrom(e.target as Element);
+      if (plot && plot.crop === this.interaction.openField()) {
+        this.painting = this.interaction.toolFor(plot.crop, plot.index);
+        if (this.painting) {
+          try { svg.setPointerCapture(e.pointerId); } catch { /* לא נורא */ }
+          this.paint(e);
+          return;
+        }
+      }
       this.down = { x: e.clientX, y: e.clientY, camX: this.camera.x(), camY: this.camera.y(), moved: false, target: e.target as Element };
       try { svg.setPointerCapture(e.pointerId); } catch { /* לא נורא */ }
     }, opts);
 
     svg.addEventListener('pointermove', e => {
+      if (this.painting) {
+        this.paint(e);
+        return;
+      }
       const d = this.down;
       if (!d) {
         this.hover(e.target as Element);
@@ -188,7 +205,13 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
       if (d.moved) this.camera.moveTo(d.camX + dx, d.camY + dy);
     }, opts);
 
+    svg.addEventListener('pointercancel', () => {
+      this.painting = null;
+      this.down = null;
+    }, opts);
+
     svg.addEventListener('pointerup', () => {
+      this.painting = null;
       const d = this.down;
       if (!d) return;
       this.down = null;
@@ -210,8 +233,22 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
     window.addEventListener('resize', () => this.camera.resize(), opts);
   }
 
+  /** זורע או קוצר את החלקה שמתחת לעכבר */
+  private paint(e: PointerEvent): void {
+    const tool = this.painting;
+    const plot = plotFrom(document.elementFromPoint(e.clientX, e.clientY));
+    if (!tool || !plot) return;
+    this.zone.run(() => this.interaction.useTool(tool, plot.crop, plot.index));
+  }
+
   /** לחיצה (בלי גרירה): מוצאים על איזה מקום לחצו ומודיעים לרכיב האב */
   private click(target: Element): void {
+    // לחיצה על חלקה שגדלה בשדה הפתוח: מציגים כמה זמן נשאר
+    const plot = plotFrom(target);
+    if (plot && plot.crop === this.interaction.openField()) {
+      this.zone.run(() => this.interaction.showTimeLeft(plot.crop, plot.index));
+      return;
+    }
     const id = target.closest('[data-target]')?.getAttribute('data-target');
     if (!id) return;
     // חוזרים לתוך אנגולר, כי מה שקורה עכשיו (ניווט, הודעה) צריך לעדכן את המסך
@@ -303,11 +340,11 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
       const el = document.createElementNS(SVG_NS, 'g');
       el.innerHTML = cloud();
       el.setAttribute('opacity', '.9');
-      this.cloudsRef().nativeElement.appendChild(el);
+      this.cloudsRef.nativeElement.appendChild(el);
       const shadow = document.createElementNS(SVG_NS, 'g');
       shadow.innerHTML = cloud('#1E3A10');
       shadow.setAttribute('opacity', '.07');
-      this.shadowsRef().nativeElement.appendChild(shadow);
+      this.shadowsRef.nativeElement.appendChild(shadow);
       this.clouds.push({ el, shadow, x: b.x0 + (b.x1 - b.x0) * (k / 3 + rand(0, .15)), y: rows[k], size: rand(1.1, 1.6), speed: rand(10, 16) });
     }
     this.stepClouds(0);
