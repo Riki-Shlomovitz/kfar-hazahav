@@ -9,8 +9,7 @@ import { PlaceId, isPlaceId } from '../../../core/models/place.model';
 import { CameraService } from '../../../core/services/camera.service';
 import { getVillage } from '../map/art/world';
 import { FieldPanel } from '../panels/field-panel/field-panel';
-
-/**
+import { BuildingPanel } from '../panels/building-panel/building-panel';/**
  * הפאנל של מקום בכפר (/village/:place).
  *
  * קורא את שם המקום מהכתובת (פרמטר הנתיב), טס אליו במצלמה, ומציג את הכותרת.
@@ -18,7 +17,7 @@ import { FieldPanel } from '../panels/field-panel/field-panel';
  * (שדה, מבנה, הזמנות ומחסן) לפי סוג המקום.
  */
 @Component({
-  imports:[FieldPanel],
+  imports:[FieldPanel , BuildingPanel],
   selector: 'app-place-panel',
   templateUrl: './place-panel.html',
   styleUrl: './place-panel.scss',
@@ -85,5 +84,10 @@ export class PlacePanel {
 protected readonly fieldCrop = computed(() => {
   const id = this.place();
   return id?.startsWith('field-') ? (id.slice(6) as CropId) : null;
+});
+
+protected readonly building = computed(() => {
+  const id = this.place();
+  return id && id in BUILDINGS ? (id as BuildingId) : null;
 });
 }

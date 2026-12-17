@@ -1,0 +1,22 @@
+<p>{{ description() }}</p>
+
+<h3>מה להכין?</h3>
+<div class="rcs">
+  @for (recipe of recipes(); track $index) {
+    <div class="rc">
+      <svg class="out" aria-hidden="true"><use [attr.href]="itemIcon(recipe.output)" /></svg>
+      <div class="rc-m">
+        <b>{{ recipe.label || itemName(recipe.output) }} ×{{ recipe.amount }}</b>
+        <div class="ins">
+          @for (input of inputsOf($index); track input.item) {
+            <span class="in" [class.no]="input.have < input.need">
+              {{ itemName(input.item) }} {{ input.have }}/{{ input.need }}
+            </span>
+          }
+        </div>
+        <small>{{ recipe.seconds }} שניות</small>
+      </div>
+      <button type="button" class="btn" (click)="make($index)" [disabled]="!canMake($index)">הכנה</button>
+    </div>
+  }
+</div>

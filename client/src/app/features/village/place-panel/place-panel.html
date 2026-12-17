@@ -10,9 +10,11 @@
       </button>
     </header>
 
-    <!-- בשדה: הפאנל של השדה. בשאר המקומות: טקסט זמני -->
+    <!-- שדה, מבנה, או טקסט זמני -->
     @if (fieldCrop(); as crop) {
       <app-field-panel [crop]="crop" />
+    } @else if (building(); as id) {
+      <app-building-panel [buildingId]="id"></app-building-panel>
     } @else {
       <p class="soon">הפאנל של המקום הזה ייבנה בהמשך.</p>
     }
