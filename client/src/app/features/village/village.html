@@ -1,1 +1,24 @@
-<p>village works!</p>
+<!-- המפה ממלאת את כל המסך, והשלטים בשכבה מעליה -->
+<app-iso-map (targetClick)="onTargetClick($event)" />
+<app-map-markers (targetClick)="onTargetClick($event)" />
+
+<!-- כפתורי זום, למטה משמאל -->
+<div class="zoom" role="group" aria-label="זום">
+  <button type="button" (click)="zoomIn()" aria-label="קירוב" title="קירוב">
+    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-plus" /></svg>
+  </button>
+  <button type="button" (click)="zoomOut()" aria-label="הרחקה" title="הרחקה">
+    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-minus" /></svg>
+  </button>
+  <button type="button" (click)="overview()" aria-label="כל הכפר" title="כל הכפר">
+    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home" /></svg>
+  </button>
+</div>
+
+<!-- עד שהכפר נטען מהשרת -->
+@if (!gameState.loaded()) {
+  <div class="loading" role="status">טוענים את הכפר...</div>
+}
+
+<!-- הפאנל של המקום הפתוח (/village/<מקום>) -->
+<router-outlet />

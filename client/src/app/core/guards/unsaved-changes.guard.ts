@@ -14,6 +14,8 @@ export interface HasUnsavedChanges {
  * יש שינויים: שואלים את המשתמשת אם לצאת בכל זאת.
  */
 export const unsavedChangesGuard: CanDeactivateFn<HasUnsavedChanges> = (component) => {
+  console.log('guard רץ, יש שינויים?', component.hasUnsavedChanges());   // ← השורה החדשה
+
   if (!component.hasUnsavedChanges()) {
     return true;
   }

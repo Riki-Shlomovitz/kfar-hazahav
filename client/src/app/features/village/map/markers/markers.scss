@@ -1,0 +1,157 @@
+/* שכבה שקופה מעל המפה. רק השלטים עצמם תופסים לחיצות */
+:host {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.mk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.mk-in {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ic {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+/* השם. מוסתר עד שהשלט מקבל את המחלקה lab */
+.lbl {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+  background: rgba(255, 253, 248, .95);
+  border: 2px solid #E2D6B6;
+  color: #17391F;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(40, 34, 12, .1), 0 3px 8px rgba(40, 34, 12, .08);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px) scale(.9);
+  transition: opacity .2s, transform .2s, background .15s, color .15s;
+
+  &:hover,
+  &:focus-visible {
+    background: #2F6B3F;
+    border-color: #2F6B3F;
+    color: #fff;
+  }
+
+  &:focus-visible { opacity: 1; transform: none; outline: 3px solid #E4A927; outline-offset: 2px; }
+}
+
+.mk.lab .lbl {
+  opacity: 1;
+  transform: none;
+}
+
+/* תג המצב */
+.bub {
+  pointer-events: auto;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: #17391F;
+  box-shadow: 0 6px 14px rgba(20, 30, 10, .28);
+  border: 2.5px solid #fff;
+  font-weight: 800;
+  font-size: 15px;
+  transition: transform .15s;
+
+  &:hover { transform: scale(1.08); }
+  &:focus-visible { outline: 3px solid #E4A927; outline-offset: 2px; }
+
+  /* מוכן לאיסוף: ירוק וקופץ */
+  &.ready {
+    background: #2F8A4A;
+    color: #fff;
+    animation: mk-bounce 1.4s ease-in-out infinite;
+
+    .ok {
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 255, 255, .25);
+      border-radius: 50%;
+      padding: 1px;
+      color: #fff;
+    }
+  }
+
+  /* שדה בשל: זהב וקופץ */
+  &.ripe {
+    background: linear-gradient(180deg, #F7D774, #E4A927);
+    color: #3B2A02;
+    animation: mk-bounce 1.4s ease-in-out infinite;
+  }
+
+  /* מבנה עובד: עיגול עם טבעת התקדמות */
+  &.work {
+    padding: 3px;
+    border-radius: 50%;
+  }
+
+  &.orders {
+    background: #FFFDF8;
+    color: #1E4A2B;
+    font-size: 13px;
+
+    .ic { width: 20px; height: 20px; }
+
+    &.hot {
+      background: #C4482F;
+      color: #fff;
+      animation: mk-bounce 1.4s ease-in-out infinite;
+    }
+  }
+}
+
+/* טבעת ההתקדמות: conic-gradient צובע את החלק שכבר הסתיים (--p) */
+.ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#E4A927 var(--p), #ECE3C8 0);
+
+  .ic {
+    width: 30px;
+    height: 30px;
+    background: #fff;
+    border-radius: 50%;
+    padding: 3px;
+  }
+}
+
+@keyframes mk-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bub, .lbl { animation: none !important; transition: none !important; }
+}

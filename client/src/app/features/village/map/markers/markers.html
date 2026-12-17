@@ -1,0 +1,31 @@
+<!-- שלט לכל מקום: תג מצב (אם יש) ומתחתיו השם -->
+@for (a of anchors; track a.id) {
+  <div class="mk"
+       [style.transform]="positions()[a.id]"
+       [class.lab]="showAll() || hovered() === a.id">
+    <div class="mk-in">
+
+      @if (bubbles()[a.id]; as b) {
+        <button type="button"
+                class="bub {{ b.kind }}"
+                [class.hot]="b.hot"
+                [attr.aria-label]="b.kind === 'ready' ? 'איסוף מ' + a.label : a.label"
+                (click)="bubbleClick(a.id, b)">
+          @if (b.kind === 'work') {
+            <span class="ring" [style.--p]="b.progress + '%'">
+              <svg class="ic" aria-hidden="true"><use [attr.href]="iconHref(b.icon)" /></svg>
+            </span>
+          } @else {
+            <svg class="ic" aria-hidden="true"><use [attr.href]="iconHref(b.icon)" /></svg>
+            @if (b.text) { <b>{{ b.text }}</b> }
+            @if (b.kind === 'ready') {
+              <svg class="ic ok" aria-hidden="true"><use [attr.href]="iconHref('i-check')" /></svg>
+            }
+          }
+        </button>
+      }
+
+      <button type="button" class="lbl" (click)="targetClick.emit(a.id)">{{ a.label }}</button>
+    </div>
+  </div>
+}

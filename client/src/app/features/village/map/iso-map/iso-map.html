@@ -1,0 +1,30 @@
+<!--
+  המפה עצמה: SVG אחד שממלא את כל המסך.
+  הקבוצה הראשית מקבלת את ה-transform של המצלמה, וכל מה שבתוכה זז ומתקרב יחד.
+  סדר השכבות = סדר הציור: קרקע, צללי עננים, שדות, מבנים, משאית, עננים.
+-->
+<svg #svg class="map" xmlns="http://www.w3.org/2000/svg" aria-label="מפת הכפר">
+  <defs [innerHTML]="defs"></defs>
+
+  <g [attr.transform]="camera.transform()">
+    <g [innerHTML]="ground"></g>
+    <g #cloudShadows class="cloud-shadows" [style.opacity]="cloudOpacity()"></g>
+
+    <!-- השדות: כל חלקה היא קומפוננטה (FieldPlot) שמקבלת את שלב הגידול שלה -->
+    @for (crop of cropIds; track crop) {
+      <g class="tgt" [attr.data-target]="'field-' + crop">
+        <g class="art">
+          @for (cell of world.plots[crop]; track cell.index) {
+            <g app-plot
+               [crop]="crop" [index]="cell.index" [x]="cell.x" [y]="cell.y"
+               [stage]="stageOf(crop, cell.index)"></g>
+          }
+        </g>
+      </g>
+    }
+
+    <g [innerHTML]="objects"></g>
+    <g [innerHTML]="truck"></g>
+    <g #clouds class="clouds" [style.opacity]="cloudOpacity() * .6"></g>
+  </g>
+</svg>

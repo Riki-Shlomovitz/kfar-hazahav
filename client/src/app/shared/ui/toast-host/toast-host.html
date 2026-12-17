@@ -1,0 +1,30 @@
+<!--
+  ההודעות שעל המסך. role ו-aria-live גורמים לקורא מסך להקריא כל הודעה חדשה.
+-->
+<div class="toasts" role="status" aria-live="polite">
+  @for (toast of toasts(); track toast.id) {
+
+    <!-- הודעה אחת. ngClass מוסיף מחלקה לפי הסוג: success / error / info -->
+    <div class="toast" [ngClass]="toast.kind">
+
+      <!-- איקון לפי הסוג -->
+      <svg class="ic" aria-hidden="true"><use [attr.href]="iconHref(toast.kind)" /></svg>
+
+      <!-- הטקסט -->
+      <span class="text">{{ toast.text }}</span>
+
+      <!-- כפתור פעולה, רק אם להודעה יש פעולה -->
+      @if (toast.action) {
+        <button type="button" class="action" (click)="runAction(toast)">
+          {{ toast.action.label }}
+        </button>
+      }
+
+      <!-- כפתור סגירה -->
+      <button type="button" class="close" (click)="dismiss(toast.id)" aria-label="סגירת ההודעה">
+        <svg class="ic-sm" aria-hidden="true"><use href="assets/icons/sprite.svg#i-close" /></svg>
+      </button>
+
+    </div>
+  }
+</div>

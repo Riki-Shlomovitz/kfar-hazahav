@@ -1,0 +1,6 @@
+<p>השדה: {{ crop }}</p>
+<p>בשלות: {{ ripe() }} | גדלות: {{ growing() }} | פנויות: {{ empty() }}</p>
+<button type="button" (click)="sowAll()" [disabled]="empty() === 0">זריעה בכל הפנויות</button>
+<button type="button" (click)="harvestAll()" [disabled]="ripe() === 0">קציר הכל</button>
+<button type="button" (click)="buySeeds(5)">+5 זרעים ({{ seedPrice() * 5 }} מטבעות)</button>
+<button type="button" (click)="buySeeds(10)">+10 זרעים ({{ seedPrice() * 10 }} מטבעות)</button>

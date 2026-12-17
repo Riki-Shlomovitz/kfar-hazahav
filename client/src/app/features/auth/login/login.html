@@ -1,1 +1,85 @@
-<p>login works!</p>
+<div class="auth-page">
+  <!-- צד הטופס -->
+  <div class="auth-side">
+    <div class="auth-card">
+      <a routerLink="/" class="brand">
+        <span class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 29V10" stroke="#F3D47A" stroke-width="2.4" stroke-linecap="round"/>
+            <g fill="#F3D47A">
+              <ellipse cx="16" cy="5.5" rx="2.8" ry="4.2"/>
+              <ellipse cx="10.5" cy="11" rx="2.6" ry="4" transform="rotate(-35 10.5 11)"/>
+              <ellipse cx="21.5" cy="11" rx="2.6" ry="4" transform="rotate(35 21.5 11)"/>
+              <ellipse cx="10.8" cy="18.5" rx="2.6" ry="4" transform="rotate(-35 10.8 18.5)"/>
+              <ellipse cx="21.2" cy="18.5" rx="2.6" ry="4" transform="rotate(35 21.2 18.5)"/>
+            </g>
+            <path d="M5 29h22" stroke="#CFE6C3" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>כפר הזהב</span>
+      </a>
+
+      <h1>כניסה</h1>
+      <p class="sub">טוב לראות אתכם שוב. הכפר מחכה</p>
+
+      <form class="auth-form" [formGroup]="form" (ngSubmit)="submit()">
+        <div class="field">
+          <label for="email">דואר אלקטרוני</label>
+          <input id="email" type="email" formControlName="email" autocomplete="email">
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <p class="error">נא להזין כתובת דואר אלקטרוני תקינה</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="password">סיסמה</label>
+          <div class="password-field">
+            <input id="password" [type]="showPassword() ? 'text' : 'password'" formControlName="password" autocomplete="current-password">
+            <button type="button" class="eye" (click)="showPassword.set(!showPassword())"
+                    [attr.aria-label]="showPassword() ? 'הסתרת הסיסמה' : 'הצגת הסיסמה'">
+              <svg width="20" height="20">
+                <use [attr.href]="'assets/icons/sprite.svg#' + (showPassword() ? 'ui-eye-off' : 'ui-eye')"></use>
+              </svg>
+            </button>
+          </div>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+            <p class="error">הסיסמה חייבת להכיל לפחות 6 תווים</p>
+          }
+        </div>
+
+        <label class="check">
+          <input type="checkbox" formControlName="remember">
+          זכור אותי
+        </label>
+
+        @if (serverError()) {
+          <p class="error server-error">{{ serverError() }}</p>
+        }
+
+        <button type="submit" class="submit" [disabled]="form.invalid || loading()">
+          @if (loading()) {
+            <span class="spinner" aria-hidden="true"></span>
+          }
+          {{ loading() ? 'נכנסים...' : 'כניסה' }}
+        </button>
+      </form>
+
+      <p class="switch">עוד אין לך חשבון? <a routerLink="/register">הרשמה</a></p>
+    </div>
+  </div>
+
+  <!-- צד האיור -->
+  <div class="auth-art" aria-hidden="true">
+    <div class="art-quote">
+      <h2>ברוכים השבים לכפר</h2>
+      <p>מה שגדל בזמן שלא הייתם, כבר מחכה לכם מוכן</p>
+    </div>
+    <div class="art-items">
+      @for (icon of artIcons; track icon) {
+        <span class="art-item">
+          <svg><use [attr.href]="'assets/icons/sprite.svg#' + icon"></use></svg>
+        </span>
+      }
+    </div>
+  </div>
+</div>
