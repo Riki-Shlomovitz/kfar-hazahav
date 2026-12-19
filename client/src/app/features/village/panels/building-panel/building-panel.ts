@@ -1,19 +1,21 @@
 import { Component, Input, inject } from '@angular/core';
-import { BUILDINGS, ITEMS } from '../../../../core/data/game-config';
+import { BUILDINGS, GAME_RULES, ITEMS } from '../../../../core/data/game-config';
 import { BuildingId } from '../../../../core/models/building.model';
 import { InventoryService } from '../../../../core/services/inventory.service';
 import { GameActionsService } from '../../../../core/services/game-actions.service';
 import { ItemId } from '../../../../core/models/item.model';
+import { SlotJob } from '../slot-job/slot-job';
+import { ProductionService } from '../../../../core/services/production.service';
 
 @Component({
-  imports: [],
+  imports: [SlotJob],
   selector: 'app-building-panel',
   styleUrl: './building-panel.scss',
   templateUrl: './building-panel.html',
 })
 export class BuildingPanel {
   @Input({ required: true }) buildingId!: BuildingId;
-
+  private readonly production = inject(ProductionService);
   private readonly inventory = inject(InventoryService);
   private readonly actions = inject(GameActionsService);
   description(): string {
@@ -52,4 +54,19 @@ export class BuildingPanel {
     this.actions.run({ type: 'make', building: this.buildingId, recipe: index });
   }
 
+
+  /** כל מקומות התור: עבודה בכל מקום תפוס, ו-null במקום פנוי */
+slots() {
+  const jobs = this.production.jobs()[this.buildingId];
+  return Array.from({ length: GAME_RULES.maxJobsPerBuilding }, (_, i) => jobs[i] ?? null);
+}
+
+/** כמה עבודות מוכנות לאיסוף */
+readyCount(): number {
+  return this.production.readyJobs()[this.buildingId];
+}
+
+collect(): void {
+  this.actions.run({ type: 'collect', building: this.buildingId });
+}
 }

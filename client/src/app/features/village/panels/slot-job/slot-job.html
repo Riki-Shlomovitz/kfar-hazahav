@@ -1,0 +1,12 @@
+@if (job) {
+  <div class="slot" [class.done]="isDone()">
+    <svg class="ico" aria-hidden="true"><use [attr.href]="icon" /></svg>
+    <div class="sl-t">
+      <b>{{ name }}</b>
+      <div class="bar"><i [style.width.%]="progress()"></i></div>
+      <small>{{ status() }}</small>
+    </div>
+  </div>
+} @else {
+  <div class="slot empty">מקום פנוי בתור</div>
+}
