@@ -9,15 +9,17 @@ import { PlaceId, isPlaceId } from '../../../core/models/place.model';
 import { CameraService } from '../../../core/services/camera.service';
 import { getVillage } from '../map/art/world';
 import { FieldPanel } from '../panels/field-panel/field-panel';
-import { BuildingPanel } from '../panels/building-panel/building-panel';/**
- * הפאנל של מקום בכפר (/village/:place).
+import { BuildingPanel } from '../panels/building-panel/building-panel';
+import { OrderPanel } from '../panels/order-panel/order-panel';
+/**
+* הפאנל של מקום בכפר (/village/:place).
  *
  * קורא את שם המקום מהכתובת (פרמטר הנתיב), טס אליו במצלמה, ומציג את הכותרת.
  * גוף הפאנל עדיין זמני: בשלבים 6 עד 9 נשים כאן את הפאנלים האמיתיים
  * (שדה, מבנה, הזמנות ומחסן) לפי סוג המקום.
  */
 @Component({
-  imports:[FieldPanel , BuildingPanel],
+  imports:[FieldPanel , BuildingPanel , OrderPanel],
   selector: 'app-place-panel',
   templateUrl: './place-panel.html',
   styleUrl: './place-panel.scss',
@@ -90,4 +92,6 @@ protected readonly building = computed(() => {
   const id = this.place();
   return id && id in BUILDINGS ? (id as BuildingId) : null;
 });
+
+protected readonly isOrders = computed(() => this.place() === 'orders');
 }

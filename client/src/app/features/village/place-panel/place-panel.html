@@ -1,22 +1,28 @@
 @if (info(); as p) {
-  <aside class="panel" [attr.aria-label]="p.title">
-    <header class="ph">
-      <div class="ph-ico">
-        <svg class="ic" aria-hidden="true"><use [attr.href]="iconHref(p.icon)" /></svg>
-      </div>
-      <h2>{{ p.title }}</h2>
-      <button type="button" class="x" (click)="close()" aria-label="סגירה">
-        <svg class="ic-sm" aria-hidden="true"><use [attr.href]="iconHref('i-close')" /></svg>
-      </button>
-    </header>
+<aside class="panel" [attr.aria-label]="p.title">
+  <header class="ph">
+    <div class="ph-ico">
+      <svg class="ic" aria-hidden="true">
+        <use [attr.href]="iconHref(p.icon)" />
+      </svg>
+    </div>
+    <h2>{{ p.title }}</h2>
+    <button type="button" class="x" (click)="close()" aria-label="סגירה">
+      <svg class="ic-sm" aria-hidden="true">
+        <use [attr.href]="iconHref('i-close')" />
+      </svg>
+    </button>
+  </header>
 
-    <!-- שדה, מבנה, או טקסט זמני -->
-    @if (fieldCrop(); as crop) {
-      <app-field-panel [crop]="crop" />
-    } @else if (building(); as id) {
-      <app-building-panel [buildingId]="id"></app-building-panel>
-    } @else {
-      <p class="soon">הפאנל של המקום הזה ייבנה בהמשך.</p>
-    }
-  </aside>
+  <!-- שדה, מבנה, או טקסט זמני -->
+  @if (fieldCrop(); as crop) {
+  <app-field-panel [crop]="crop"></app-field-panel>
+  } @else if (building(); as id) {
+  <app-building-panel [buildingId]="id"></app-building-panel>
+  } @else if (isOrders()) {
+  <app-order-panel></app-order-panel>
+  } @else {
+  <p class="soon">הפאנל של המקום הזה ייבנה בהמשך.</p>
+  }
+</aside>
 }

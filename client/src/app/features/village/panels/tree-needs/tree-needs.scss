@@ -1,0 +1,10 @@
+.tn { display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: #fff; border-radius: 10px; font-size: 14px; }
+.tn.no { background: #FFF4EF; }
+.tn b { flex: 1; }
+.q { font-weight: 800; font-size: 13px; color: var(--ink-3); }
+.tn.no .q { color: var(--barn-600); }
+.ok { color: var(--ok); }
+.go { padding: 4px 9px; border-radius: 9px; background: var(--forest-600); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
+.go:hover { background: var(--forest-800); }
+.kids { list-style: none; margin: 4px 14px 4px 0; padding-inline-start: 12px; border-inline-start: 2px dashed #D9C9A0; }
+.kids li { margin: 4px 0; }

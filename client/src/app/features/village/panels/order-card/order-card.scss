@@ -1,0 +1,66 @@
+/* מסגרת הכרטיס */
+.od {
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+}
+
+/* הזמנה שאפשר לשלוח: מסגרת ירוקה */
+.od.ready {
+  border-color: var(--leaf-300);
+  box-shadow: 0 0 0 4px rgba(95, 164, 100, .15);
+}
+
+/* שורת הכותרת: לקוח מימין, שכר משמאל */
+.od-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.od-h > b { font-size: 16px; }
+
+/* השכר: מספר, מטבע, ותגית ניסיון */
+.rew { display: flex; align-items: center; gap: 4px; font-weight: 800; color: var(--wheat-700); }
+.rew .ic { width: 20px; height: 20px; }
+.rew span {
+  font-size: 12px;
+  color: var(--forest-700);
+  background: var(--leaf-100);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+/* הפריטים: טבליות שיורדות לשורה הבאה כשאין מקום */
+.od-items { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+/* טבלית פריט: ירוקה כשיש, אדומה כשחסר */
+.in {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--leaf-100);
+  color: var(--forest-800);
+}
+.in.no { background: var(--barn-100); color: var(--barn-600); }
+
+/* כפתור השליחה: זהב כשפעיל, אפור כשכבוי */
+.btn {
+  width: 100%;
+  height: 40px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #F7D774, #E4A927);
+  color: #3B2A02;
+  font-weight: 700;
+}
+.btn:disabled { background: #E9E2CF; color: #8C8873; cursor: not-allowed; }
+.btn-ghost { width: 100%; height: 36px; margin-top: 12px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); color: var(--forest-800); font-weight: 700; }
+.btn-ghost:hover { background: var(--leaf-100); }
+.btn-ghost + .btn { margin-top: 8px; }

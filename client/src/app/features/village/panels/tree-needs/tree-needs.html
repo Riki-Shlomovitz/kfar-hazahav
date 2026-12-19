@@ -1,0 +1,21 @@
+<div class="tn" [class.no]="node.missing > 0">
+  <svg class="ico" width="26" height="26" aria-hidden="true"><use [attr.href]="icon()" /></svg>
+  <b>{{ name() }}</b>
+  <span class="q">{{ shown() }}/{{ node.need }}</span>
+
+  @if (node.missing === 0) {
+    <svg class="ok" width="16" height="16" aria-hidden="true"><use href="assets/icons/sprite.svg#i-check" /></svg>
+  } @else if (place()) {
+    <a class="go" [routerLink]="['/village', place()]">
+      {{ placeName() }}@if (node.runs > 1) { ×{{ node.runs }} }
+    </a>
+  }
+</div>
+
+@if (node.children.length > 0) {
+  <ul class="kids">
+    @for (child of node.children; track child.item) {
+      <li><app-tree-needs [node]="child" /></li>
+    }
+  </ul>
+}

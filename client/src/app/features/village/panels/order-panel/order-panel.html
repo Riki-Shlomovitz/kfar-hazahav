@@ -1,0 +1,14 @@
+@for (order of list(); track order.id) {
+  <app-order-card [order]="order" [ready]="isReady(order.id)" [open]="openId === order.id"
+                  (ship)="ship($event)" (toggleTree)="toggle($event)" />
+
+  @if (openId === order.id) {
+    <ul class="tree">
+      @for (node of tree(order); track node.item) {
+        <li><app-tree-needs [node]="node" /></li>
+      }
+    </ul>
+  }
+} @empty {
+  <p class="empty">אין הזמנות כרגע.</p>
+}

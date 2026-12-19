@@ -1,0 +1,25 @@
+<div class="od" [class.ready]="ready">
+    <div class="od-h">
+        <b>{{ order.customer }}</b>
+        <div class="rew">
+            <b>{{ order.coins }}</b>
+            <svg class="ic" aria-hidden="true">
+                <use href="assets/icons/sprite.svg#i-coin" />
+            </svg>
+            <span>{{ order.xp }} ניסיון</span>
+        </div>
+    </div>
+
+    <div class="od-items">
+        @for (line of lines(); track line.item) {
+        <span class="in" [class.no]="line.have < line.qty">
+            <svg class="ico" width="28" height="28" aria-hidden="true">
+                <use [attr.href]="line.icon" />
+            </svg>
+            ×{{ line.qty }} {{ line.name }} · יש {{ line.have }}
+        </span>
+        }
+    </div>
+    <button type="button" class="btn-ghost" (click)="onToggle()">{{ open ? 'הסתרה' : 'מה צריך?' }}</button>
+    <button type="button" class="btn" [disabled]="!ready" (click)="onShip()">שליחה במשאית</button>
+</div>

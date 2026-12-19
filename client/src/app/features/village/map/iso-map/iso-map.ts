@@ -1,12 +1,13 @@
 import {
   AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, NgZone, OnDestroy, OnInit, Output,
-  ViewChild, ViewEncapsulation, computed, inject
+  ViewChild, ViewEncapsulation, computed, effect, inject
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { CROPS } from '../../../../core/data/game-config';
 import { CropId, PlotStage } from '../../../../core/models/crop.model';
 import { CameraService } from '../../../../core/services/camera.service';
 import { FieldService } from '../../../../core/services/field.service';
+import { GameActionsService } from '../../../../core/services/game-actions.service';
 import { InteractionService } from '../../../../core/services/interaction.service';
 import { Tool, plotFrom } from '../../../../core/models/tool.model';
 import { P } from '../iso';
@@ -64,6 +65,7 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   protected readonly camera = inject(CameraService);
   private readonly field = inject(FieldService);
   private readonly interaction = inject(InteractionService);
+  private readonly actions = inject(GameActionsService);
   private readonly zone = inject(NgZone);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly sanitizer = inject(DomSanitizer);
@@ -71,6 +73,7 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   /* ---------- אלמנטים מהתבנית ---------- */
   @ViewChild('svg') private svgRef!: ElementRef<SVGSVGElement>;
   @ViewChild('clouds') private cloudsRef!: ElementRef<SVGGElement>;
+  @ViewChild('truckEl') private truckRef!: ElementRef<SVGGElement>;
   @ViewChild('cloudShadows') private shadowsRef!: ElementRef<SVGGElement>;
 
   /* ---------- הכפר ---------- */
@@ -101,12 +104,20 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
   private hoveredId: string | null = null;
   /** הכלי שפועל בזמן צביעה ישירה על המפה, או null */
   private painting: Tool | null = null;
+  /** שלב המשאית: idle (מחכה), out (נוסעת), away (נעלמה), back (חוזרת) */
+  private truckPhase: 'idle' | 'out' | 'away' | 'back' = 'idle';
+  private truckT0 = 0;
   /** מאפשר להסיר את כל מאזיני האירועים בבת אחת ב-ngOnDestroy */
   private readonly listeners = new AbortController();
   private readonly reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   constructor() {
     this.camera.init(this.world.bounds);
+    // בכל פעולה: אם זה משלוח שהצליח, המשאית יוצאת
+    effect(() => {
+      const last = this.actions.lastAction();
+      if (last?.command.type === 'ship' && last.result.ok) this.truckGo();
+    });
   }
 
   /* ---------- מחזור החיים ---------- */
@@ -160,6 +171,7 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
     if (!this.reduceMotion) {
       this.stepAnimals(dt, ts);
       this.stepClouds(dt);
+      this.stepTruck(ts);
     }
     this.rafId = requestAnimationFrame(this.frame);
   };
@@ -329,6 +341,40 @@ export class IsoMap implements OnInit, AfterViewInit, OnDestroy {
         : moving ? -Math.abs(Math.sin(ts / 110 + a.phase)) * 2.4 : 0;
       a.el.setAttribute('transform', `translate(${sx.toFixed(1)} ${(sy + bob).toFixed(1)}) scale(${a.flip * a.size} ${a.size})`);
     }
+  }
+
+  /* ---------- משאית ---------- */
+
+  /** מתחילה נסיעה. אם היא כבר בדרך, לא עושה כלום */
+  private truckGo(): void {
+    if (this.truckPhase !== 'idle' || this.reduceMotion) return;
+    this.truckPhase = 'out';
+    this.truckT0 = performance.now();
+  }
+
+  /** פריים אחד של המשאית: מזיזה אותה לפי השלב והזמן שעבר */
+  private stepTruck(ts: number): void {
+    if (this.truckPhase === 'idle') return;
+    const k = ts - this.truckT0;          // כמה מילישניות עברו בשלב הזה
+    let d = 0;                            // כמה משבצות היא זזה
+    let opacity = 1;
+    if (this.truckPhase === 'out') {
+      const p = Math.min(1, k / 3600);    // התקדמות 0 עד 1 בנסיעה של 3.6 שניות
+      d = 17 * p * p;                     // p*p: מאיצה לאט בהתחלה
+      opacity = d > 12 ? Math.max(0, 1 - (d - 12) / 4) : 1;   // נעלמת בסוף הדרך
+      if (p >= 1) { this.truckPhase = 'away'; this.truckT0 = ts; }
+    } else if (this.truckPhase === 'away') {
+      opacity = 0;
+      if (k > 1800) { this.truckPhase = 'back'; this.truckT0 = ts; }   // 1.8 שניות "אצל הלקוח"
+    } else {
+      const p = Math.min(1, k / 900);     // חוזרת תוך 0.9 שניות
+      opacity = p;
+      d = -1.2 * (1 - p);
+      if (p >= 1) this.truckPhase = 'idle';
+    }
+    const el = this.truckRef.nativeElement;
+    el.setAttribute('transform', `translate(${(d * 48).toFixed(1)} ${(d * 24).toFixed(1)})`);
+    el.style.opacity = String(opacity);
   }
 
   /* ---------- עננים ---------- */
