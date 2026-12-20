@@ -8,6 +8,7 @@ import { getVillage } from './map/art/world';
 import { IsoMap } from './map/iso-map/iso-map';
 import { MapMarkers } from './map/markers/markers';
 import { Hud } from './hud/hud';
+import { Dock } from './dock/dock';
 
 /**
  * מסך הכפר (/village): רכיב האב שמחבר בין המפה, השלטים, כפתורי הזום והפאנל.
@@ -18,7 +19,7 @@ import { Hud } from './hud/hud';
  */
 @Component({
   selector: 'app-village',
-  imports: [IsoMap, MapMarkers, RouterOutlet , Hud],
+  imports: [IsoMap, MapMarkers, RouterOutlet , Hud , Dock],
   templateUrl: './village.html',
   styleUrl: './village.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

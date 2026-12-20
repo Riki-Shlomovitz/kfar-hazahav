@@ -1,0 +1,35 @@
+/* הדוק התחתון: מעבר מהיר בין מקומות הכפר, לפי הדמו */
+:host { display: block; }
+
+.dock {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 20;
+  display: flex; gap: 4px; padding: 8px;
+  max-width: calc(100vw - 200px); overflow-x: auto;
+  border-radius: 24px; background: rgba(255, 253, 248, .95);
+  box-shadow: var(--sh-3); backdrop-filter: blur(12px);
+}
+
+.dk {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  width: 68px; height: 68px; border: 0; border-radius: 16px; background: transparent;
+  font: inherit; font-size: 12px; font-weight: 700; color: var(--ink-2);
+  text-decoration: none; cursor: pointer; transition: .15s;
+}
+.dk .ic { width: 26px; height: 26px; }
+.dk span { text-align: center; line-height: 1.1; }
+
+.dk:hover { background: var(--leaf-100); color: var(--forest-800); transform: translateY(-3px); }
+
+/* המקום הפתוח עכשיו (routerLinkActive) */
+.dk.on, .dk.on:hover {
+  background: var(--forest-600); color: #fff;
+  box-shadow: 0 6px 14px rgba(47, 107, 63, .35);
+}
+
+/* הכפתור הראשון: "כל הכפר" */
+.dk.home { color: var(--forest-700); }
+
+@media (max-width: 900px) {
+  .dock { max-width: calc(100vw - 90px); left: 10px; transform: none; }
+  .dk { width: 58px; height: 58px; }
+}

@@ -6,7 +6,7 @@ import { NeedNode, Order, Producer } from '../models/order.model';
 import { Inventory, ItemId } from '../models/item.model';
 import { CROPS, BUILDINGS, GAME_RULES, CUSTOMERS, ORDER_POOL, ITEMS } from '../data/game-config'; import { Crop, CropId } from '../models/crop.model';
 import { Building, BuildingId } from '../models/building.model';
-
+import { Subject } from 'rxjs';
 /**
  * לוח ההזמנות: אילו הזמנות פתוחות, אילו אפשר לשלוח, משלוח, ועץ הדרישות.
  * את הניסיון על משלוח נותן GameActionsService, לא כאן.
@@ -28,6 +28,10 @@ export class OrdersService {
     private readonly clock = inject(GameClockService);
     private readonly toast = inject(ToastService);
 
+    /** משדר בכל פעם שהגיעו הזמנות חדשות. GameStateService מאזין ושומר */
+    private readonly _arrived = new Subject<void>();
+    readonly arrived = this._arrived.asObservable();
+
     /** השעה שבה תגיע ההזמנה הבאה (null = אין טיימר רץ) */
     private readonly _nextOrderAt = signal<number | null>(null);
     readonly nextOrderAt = this._nextOrderAt.asReadonly();
@@ -45,6 +49,7 @@ export class OrdersService {
         this._nextOrderAt.set(state.nextOrderAt);
         this._paused.set(state.ordersPaused);
         this._pausedLeftMs.set(state.pausedLeftMs);
+        this.catchUp();
     }
     /* ---------- חלק 2: מה אפשר לשלוח ---------- */
     /** מזהי ההזמנות שיש במחסן את כל הפריטים שלהן. filter ואחריו map */
@@ -151,6 +156,7 @@ export class OrdersService {
         const order = this.makeOrder();
         this._orders.update(orders => [...orders, order]);
         this.toast.show('הזמנה חדשה מ' + order.customer, 'info');
+        this._arrived.next();
     }
 
 
@@ -195,6 +201,29 @@ export class OrdersService {
             this.scheduleNext(now);
         }
     }
+
+    /** בטעינה: מוסיפה הזמנות שהיו אמורות להגיע בזמן שהשחקנית לא הייתה באתר */
+    private catchUp(): void {
+        if (this._paused()) return;               // בהשהיה לא מוסיפים
+
+        const now = Date.now();
+        let at = this._nextOrderAt();
+        let added = 0;
+
+        // כל עוד ההזמנה הבאה "כבר הייתה אמורה להגיע" ויש מקום בלוח
+        while (at !== null && at <= now && this._orders().length < GAME_RULES.maxOrders) {
+            this._orders.update(orders => [...orders, this.makeOrder()]);
+            added++;
+            this.scheduleNext(at);                // ההזמנה הבאה אחרי זו, מחושבת מהשעה שבה זו הגיעה
+            at = this._nextOrderAt();
+        }
+
+        if (added > 0) {
+            this._arrived.next();
+            this.toast.show('הגיעו הזמנות חדשות בזמן ההיעדרות: ' + added, 'info');
+        }
+    }
+
     constructor() {
         effect(() => {
             const now = this.clock.now();

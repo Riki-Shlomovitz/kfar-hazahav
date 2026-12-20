@@ -9,7 +9,7 @@ import { ToastService } from './toast.service';
 import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
 import { GameState, Stats } from '../models/game-state.model';
-import { ItemId} from '../models/item.model';
+import { ItemId } from '../models/item.model';
 import { CUSTOMERS, GAME_RULES, ITEMS } from '../data/game-config';
 
 /** שמות המונים בסטטיסטיקה: כל השדות של Stats חוץ מ-revenueByDay */
@@ -67,6 +67,8 @@ export class GameStateService {
             .subscribe();
         // רגע לפני סגירת הדף: שומרים מה שנשאר
         window.addEventListener('pagehide', () => this.saveOnClose());
+        // הזמנה חדשה הגיעה מהטיימר: שומרים, כדי שלא תיעלם ברענון
+        this.orders.arrived.subscribe(() => this.save());
     }
 
     /* ---------- שמירה וטעינה ---------- */
@@ -107,6 +109,7 @@ export class GameStateService {
                 this.loadedFor = this.auth.user()?.id ?? null;
                 this.dirty = false;
                 this._loaded.set(true);
+                this.save()
             },
             error: () => this.toast.show('לא הצלחנו לטעון את הכפר', 'error')
         });

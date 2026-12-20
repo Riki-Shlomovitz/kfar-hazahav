@@ -1,0 +1,13 @@
+<nav class="dock" aria-label="מעבר מהיר">
+  <button type="button" class="dk home" (click)="overview()" title="כל הכפר">
+    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-home" /></svg>
+    <span>כל הכפר</span>
+  </button>
+
+  @for (id of places; track id) {
+    <a class="dk" [routerLink]="['/village', id]" routerLinkActive="on">
+      <svg class="ic" aria-hidden="true"><use [attr.href]="icon(id)" /></svg>
+      <span>{{ label(id) }}</span>
+    </a>
+  }
+</nav>
