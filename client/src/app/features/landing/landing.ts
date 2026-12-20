@@ -12,7 +12,7 @@ interface InfoItem {
   selector: 'app-landing',
   imports: [RouterLink],
   templateUrl: './landing.html',
-  styleUrl: './landing.css'
+  styleUrl: './landing.scss'
 })
 export class Landing {
   readonly auth = inject(AuthService);
