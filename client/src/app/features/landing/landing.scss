@@ -14,7 +14,9 @@
   font-family: var(--font-body);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   font-family: var(--font-display);
   font-weight: 400;
   color: var(--forest-900);
@@ -22,9 +24,14 @@ h1, h2, h3 {
   margin: 0;
 }
 
-p { margin: 0; }
+p {
+  margin: 0;
+}
 
-a { text-decoration: none; color: inherit; }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
 // רוחב מרבי של התוכן, ממורכז
 .wrap {
@@ -131,7 +138,10 @@ a { text-decoration: none; color: inherit; }
   display: grid;
   place-items: center;
 
-  svg { width: 26px; height: 26px; }
+  svg {
+    width: 26px;
+    height: 26px;
+  }
 }
 
 .topnav {
@@ -176,6 +186,8 @@ a { text-decoration: none; color: inherit; }
   border: 6px solid var(--paper);
   background: radial-gradient(ellipse at 50% 35%, #BFE0A6 0%, #9CCB7C 40%, #6E9E4C 100%);
   box-shadow: var(--sh-3);
+  width: 100%;
+  object-fit: cover;
 }
 
 // ---------- 3 + 4. כרטיסים וצעדים ----------
@@ -294,21 +306,36 @@ a { text-decoration: none; color: inherit; }
   display: flex;
   gap: 20px;
 
-  a:hover { color: var(--forest-700); }
+  a:hover {
+    color: var(--forest-700);
+  }
 }
 
 // ---------- מסכים צרים ----------
 @media (max-width: 900px) {
-  .hero-in { grid-template-columns: 1fr; }
-  .cards { grid-template-columns: repeat(2, 1fr); }
+  .hero-in {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 560px) {
-  .cards { grid-template-columns: 1fr; }
-  .footer-in { flex-direction: column; gap: 12px; }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-in {
+    flex-direction: column;
+    gap: 12px;
+  }
 }
 
 // משתמשות שביקשו להפחית תנועה (לפי האפיון)
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  * {
+    transition: none !important;
+  }
 }

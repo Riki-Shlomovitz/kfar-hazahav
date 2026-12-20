@@ -3,15 +3,15 @@
     <a routerLink="/" class="brand">
       <span class="logo">
         <svg viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M16 29V10" stroke="#F3D47A" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M16 29V10" stroke="#F3D47A" stroke-width="2.4" stroke-linecap="round" />
           <g fill="#F3D47A">
-            <ellipse cx="16" cy="5.5" rx="2.8" ry="4.2"/>
-            <ellipse cx="10.5" cy="11" rx="2.6" ry="4" transform="rotate(-35 10.5 11)"/>
-            <ellipse cx="21.5" cy="11" rx="2.6" ry="4" transform="rotate(35 21.5 11)"/>
-            <ellipse cx="10.8" cy="18.5" rx="2.6" ry="4" transform="rotate(-35 10.8 18.5)"/>
-            <ellipse cx="21.2" cy="18.5" rx="2.6" ry="4" transform="rotate(35 21.2 18.5)"/>
+            <ellipse cx="16" cy="5.5" rx="2.8" ry="4.2" />
+            <ellipse cx="10.5" cy="11" rx="2.6" ry="4" transform="rotate(-35 10.5 11)" />
+            <ellipse cx="21.5" cy="11" rx="2.6" ry="4" transform="rotate(35 21.5 11)" />
+            <ellipse cx="10.8" cy="18.5" rx="2.6" ry="4" transform="rotate(-35 10.8 18.5)" />
+            <ellipse cx="21.2" cy="18.5" rx="2.6" ry="4" transform="rotate(35 21.2 18.5)" />
           </g>
-          <path d="M5 29h22" stroke="#CFE6C3" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M5 29h22" stroke="#CFE6C3" stroke-width="2.4" stroke-linecap="round" />
         </svg>
       </span>
       <span>כפר הזהב</span>
@@ -19,11 +19,11 @@
 
     <nav class="topnav">
       @if (auth.isLoggedIn()) {
-        <a routerLink="/village" class="button sm">לכפר שלי</a>
-        <button type="button" class="button sm ghost" (click)="logout()">יציאה</button>
+      <a routerLink="/village" class="button sm">לכפר שלי</a>
+      <button type="button" class="button sm ghost" (click)="logout()">יציאה</button>
       } @else {
-        <a routerLink="/login" class="button sm ghost">כניסה</a>
-        <a routerLink="/register" class="button sm">הרשמה</a>
+      <a routerLink="/login" class="button sm ghost">כניסה</a>
+      <a routerLink="/register" class="button sm">הרשמה</a>
       }
     </nav>
   </div>
@@ -31,15 +31,26 @@
 
 <section class="hero">
   <div class="wrap hero-in">
+
     <div class="hero-text">
+      @if (auth.isLoggedIn()) {
+      <h1>שלום, {{ userName() }}!</h1>
+      <p>ברוכים השבים לכפר הזהב. הכפר שלכם מחכה</p>
+      <div class="hero-actions">
+        <a routerLink="/village" class="button gold lg">המשך לכפר</a>
+        <a routerLink="/stats" class="button ghost lg">סטטיסטיקה והישגים</a>
+      </div>
+      } @else {
       <h1>ברוכים הבאים לכפר הזהב</h1>
       <p>מגדלים, מייצרים ומספקים הזמנות בכפר משלכם</p>
       <div class="hero-actions">
         <a routerLink="/register" class="button gold lg">התחילו לנהל כפר</a>
         <a routerLink="/login" class="button ghost lg">כבר יש לי חשבון</a>
       </div>
+      }
     </div>
-    <div class="hero-map"></div>
+
+    <img class="hero-map" src="assets/village.png" alt="מפת הכפר" />
   </div>
 </section>
 
@@ -48,13 +59,13 @@
     <h2>מה מחכה בכפר</h2>
     <div class="cards">
       @for (item of features; track item.title) {
-        <div class="card">
-          <svg class="card-icon" width="48" height="48">
-            <use [attr.href]="'assets/icons/sprite.svg#' + item.icon"></use>
-          </svg>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
-        </div>
+      <div class="card">
+        <svg class="card-icon" width="48" height="48">
+          <use [attr.href]="'assets/icons/sprite.svg#' + item.icon"></use>
+        </svg>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
       }
     </div>
   </div>
@@ -65,11 +76,11 @@
     <h2>איך זה עובד</h2>
     <div class="cards">
       @for (item of steps; track item.title) {
-        <div class="card">
-          <span class="num">{{ $index + 1 }}</span>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
-        </div>
+      <div class="card">
+        <span class="num">{{ $index + 1 }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
       }
     </div>
   </div>
@@ -79,9 +90,9 @@
   <div class="wrap cta-in">
     <h2>הכפר שלכם מחכה</h2>
     @if (auth.isLoggedIn()) {
-      <a routerLink="/village" class="button gold lg">לכפר שלי</a>
+    <a routerLink="/village" class="button gold lg">לכפר שלי</a>
     } @else {
-      <a routerLink="/register" class="button gold lg">להרשמה</a>
+    <a routerLink="/register" class="button gold lg">להרשמה</a>
     }
   </div>
 </section>
@@ -92,11 +103,11 @@
     <nav>
       <a routerLink="/">דף הבית</a>
       @if (auth.isLoggedIn()) {
-        <a routerLink="/village">הכפר שלי</a>
-        <a routerLink="/stats">סטטיסטיקה</a>
+      <a routerLink="/village">הכפר שלי</a>
+      <a routerLink="/stats">סטטיסטיקה</a>
       } @else {
-        <a routerLink="/login">כניסה</a>
-        <a routerLink="/register">הרשמה</a>
+      <a routerLink="/login">כניסה</a>
+      <a routerLink="/register">הרשמה</a>
       }
     </nav>
   </div>
