@@ -9,6 +9,8 @@ import { ToastService } from './toast.service';
 import { ApiService } from './api.service';
 import { AuthService } from './auth.service';
 import { GameState, Stats } from '../models/game-state.model';
+import { ItemId} from '../models/item.model';
+import { CUSTOMERS, GAME_RULES, ITEMS } from '../data/game-config';
 
 /** שמות המונים בסטטיסטיקה: כל השדות של Stats חוץ מ-revenueByDay */
 type StatCounter = Exclude<keyof Stats, 'revenueByDay'>;
@@ -53,11 +55,6 @@ export class GameStateService {
     /** האם יש שינויים שעוד לא נשמרו */
     private dirty = false;
 
-    /* ---------- טיימר ההזמנות: נשמר כמו שהוא עד שלב 8 ---------- */
-    private nextOrderAt: number | null = null;
-    private ordersPaused = false;
-    private pausedLeftMs = 0;
-
     /* ---------- שמירה: לכל היותר פעם ב-2 שניות ---------- */
     private readonly saveRequests = new Subject<void>();
 
@@ -85,9 +82,9 @@ export class GameStateService {
             plots: this.field.plots(),
             jobs: this.products.jobs(),
             orders: this.orders.orders(),
-            nextOrderAt: this.nextOrderAt,
-            ordersPaused: this.ordersPaused,
-            pausedLeftMs: this.pausedLeftMs,
+            nextOrderAt: this.orders.nextOrderAt(),
+            ordersPaused: this.orders.paused(),
+            pausedLeftMs: this.orders.pausedLeftMs(),
             stats: this._stats()
         };
     }
@@ -97,11 +94,8 @@ export class GameStateService {
         this.inventory.load(state);
         this.field.load(state.plots);
         this.products.load(state.jobs);
-        this.orders.load(state.orders);
+        this.orders.load(state);
         this._stats.set(structuredClone(state.stats));
-        this.nextOrderAt = state.nextOrderAt;
-        this.ordersPaused = state.ordersPaused;
-        this.pausedLeftMs = state.pausedLeftMs;
     }
 
     /** מתחילה את המשחק: טוענת את הכפר של המשתמשת המחוברת מהשרת */

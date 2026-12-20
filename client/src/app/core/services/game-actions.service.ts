@@ -69,6 +69,12 @@ export class GameActionsService {
             case 'ship':
                 handled = this.ship(command.orderId);
                 break;
+            case 'pauseOrders':
+                handled = this.pauseOrders();
+                break;
+            case 'resumeOrders':
+                handled = this.resumeOrders();
+                break;
             default:
                 handled = { ok: false, message: 'פקודה לא מוכרת' };
         }
@@ -212,9 +218,22 @@ export class GameActionsService {
         const levelUp = this.giveXp(order.xp);
         this.gameState.recordStat('delivered');
         this.gameState.addRevenue(order.coins);
+        if (this.orders.orders().length === 0) {
+            this.toast.show('כל ההזמנות הושלמו!', 'success');
+        }
         return { ok: true, message: `המשאית יצאה אל ${order.customer}. ${order.coins}+ מטבעות`, levelUp };
     }
+    /** משהה את קבלת ההזמנות החדשות */
+    private pauseOrders(): HandlerResult {
+        this.orders.pause();
+        return { ok: true, message: 'קבלת ההזמנות הושהתה' };
+    }
 
+    /** מחדש את קבלת ההזמנות */
+    private resumeOrders(): HandlerResult {
+        this.orders.resume();
+        return { ok: true, message: 'קבלת ההזמנות חודשה' };
+    }
     /* ---------- עזר פנימי ---------- */
 
     /** מוסיפה ניסיון, ומחזירה את הרמה החדשה אם עלו רמה, או undefined אם לא */

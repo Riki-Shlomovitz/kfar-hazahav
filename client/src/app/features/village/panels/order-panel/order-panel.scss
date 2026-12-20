@@ -1,3 +1,5 @@
 .empty { color: var(--ink-3); text-align: center; padding: 20px 0; }
 .tree { list-style: none; margin: -6px 0 12px; padding: 12px; background: var(--cream); border-radius: 14px; }
 .tree li { margin: 4px 0; }
+.status { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 8px 12px; background: var(--cream); border-radius: 12px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.btn-ghost { padding: 5px 12px; border-radius: var(--r-pill); border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }

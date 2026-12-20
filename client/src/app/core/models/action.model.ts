@@ -16,7 +16,9 @@ export type GameCommand =
   | { type: 'collect'; building: BuildingId }            // איסוף מוצרים מוכנים
   | { type: 'buy'; item: ItemId; qty: number }           // קניית זרעים או מזון
   | { type: 'sell'; item: ItemId; qty: number }          // מכירת עודפים
-  | { type: 'ship'; orderId: string };                   // משלוח הזמנה
+  | { type: 'ship'; orderId: string }
+  | { type: 'pauseOrders' }                              // השהיית קבלת הזמנות
+  | { type: 'resumeOrders' };                            // חידוש קבלת הזמנות                   // משלוח הזמנה
 
 /** התוצאה של כל פקודה. תמיד באותו מבנה */
 export interface ActionResult {
