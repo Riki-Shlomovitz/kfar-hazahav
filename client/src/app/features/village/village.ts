@@ -7,6 +7,7 @@ import { ToastService } from '../../core/services/toast.service';
 import { getVillage } from './map/art/world';
 import { IsoMap } from './map/iso-map/iso-map';
 import { MapMarkers } from './map/markers/markers';
+import { Hud } from './hud/hud';
 
 /**
  * מסך הכפר (/village): רכיב האב שמחבר בין המפה, השלטים, כפתורי הזום והפאנל.
@@ -17,7 +18,7 @@ import { MapMarkers } from './map/markers/markers';
  */
 @Component({
   selector: 'app-village',
-  imports: [IsoMap, MapMarkers, RouterOutlet],
+  imports: [IsoMap, MapMarkers, RouterOutlet , Hud],
   templateUrl: './village.html',
   styleUrl: './village.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

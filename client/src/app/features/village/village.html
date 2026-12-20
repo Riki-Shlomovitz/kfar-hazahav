@@ -1,7 +1,7 @@
 <!-- המפה ממלאת את כל המסך, והשלטים בשכבה מעליה -->
 <app-iso-map (targetClick)="onTargetClick($event)" />
 <app-map-markers (targetClick)="onTargetClick($event)" />
-
+<app-hud></app-hud>
 <!-- כפתורי זום, למטה משמאל -->
 <div class="zoom" role="group" aria-label="זום">
   <button type="button" (click)="zoomIn()" aria-label="קירוב" title="קירוב">
