@@ -21,6 +21,8 @@
   <app-building-panel [buildingId]="id"></app-building-panel>
   } @else if (isOrders()) {
   <app-order-panel></app-order-panel>
+  } @else if (isWarehouse()) {
+  <app-storage-panel></app-storage-panel>
   } @else {
   <p class="soon">הפאנל של המקום הזה ייבנה בהמשך.</p>
   }

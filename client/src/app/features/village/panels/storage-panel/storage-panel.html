@@ -1,0 +1,45 @@
+<p class="intro">כל מה שנאסף ויוצר בכפר. אפשר למכור עודפים.</p>
+<label class="qty">
+    כמות למכירה בלחיצה
+    <input type="number" min="1" [(ngModel)]="sellQty" />
+</label>
+@for (group of groups; track group.title) {
+<h3>{{ group.title }}</h3>
+<div class="inv">
+    @for (item of group.items; track item) {
+    <div class="tile" [class.zero]="count(item) === 0">
+        <svg class="ico" width="40" height="40" aria-hidden="true">
+            <use [attr.href]="icon(item)" />
+        </svg>
+        <b>{{ count(item) }}</b>
+        <span>{{ name(item) }}</span>
+        @if (price(item) > 0 && count(item) > 0) {
+        <button type="button" class="sell" (click)="ask(item)">
+            <svg class="ico" width="13" height="13" aria-hidden="true">
+                <use href="assets/icons/sprite.svg#i-coin" />
+            </svg>
+            {{ price(item) * amountFor(item) }}
+        </button>
+        }
+    </div>
+    }
+</div>
+}
+
+
+@if (pending; as item) {
+  <div class="backdrop" (click)="cancel()">
+    <div class="confirm" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <h4>אישור מכירה</h4>
+      <p>
+        למכור {{ amountFor(item) }} × {{ name(item) }}
+        תמורת {{ price(item) * amountFor(item) }} מטבעות?
+      </p>
+      <small>אי אפשר לבטל אחרי המכירה.</small>
+      <div class="acts">
+        <button type="button" class="no" (click)="cancel()">ביטול</button>
+        <button type="button" class="yes" (click)="confirmSell()">כן, למכור</button>
+      </div>
+    </div>
+  </div>
+}

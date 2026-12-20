@@ -11,6 +11,7 @@ import { getVillage } from '../map/art/world';
 import { FieldPanel } from '../panels/field-panel/field-panel';
 import { BuildingPanel } from '../panels/building-panel/building-panel';
 import { OrderPanel } from '../panels/order-panel/order-panel';
+import { StoragePanel } from '../panels/storage-panel/storage-panel';
 /**
 * הפאנל של מקום בכפר (/village/:place).
  *
@@ -19,7 +20,7 @@ import { OrderPanel } from '../panels/order-panel/order-panel';
  * (שדה, מבנה, הזמנות ומחסן) לפי סוג המקום.
  */
 @Component({
-  imports:[FieldPanel , BuildingPanel , OrderPanel],
+  imports:[FieldPanel , BuildingPanel , OrderPanel, StoragePanel],
   selector: 'app-place-panel',
   templateUrl: './place-panel.html',
   styleUrl: './place-panel.scss',
@@ -94,4 +95,6 @@ protected readonly building = computed(() => {
 });
 
 protected readonly isOrders = computed(() => this.place() === 'orders');
+
+protected readonly isWarehouse = computed(() => this.place() === 'warehouse');
 }
