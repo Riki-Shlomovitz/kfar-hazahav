@@ -65,7 +65,6 @@ export class GameStateService {
                 concatMap(() => this.sendSave())            // שמירה אחת בכל פעם, לפי הסדר
             )
             .subscribe();
-
         // רגע לפני סגירת הדף: שומרים מה שנשאר
         window.addEventListener('pagehide', () => this.saveOnClose());
     }

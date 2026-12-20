@@ -1,61 +1,78 @@
 <header class="top">
-  <!-- מותג -->
-  <div class="brand">
-    <span class="logo">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M16 29V10" stroke="#F3D47A" stroke-width="2.4" stroke-linecap="round"/>
-        <g fill="#F3D47A">
-          <ellipse cx="16" cy="5.5" rx="2.8" ry="4.2"/>
-          <ellipse cx="10.5" cy="11" rx="2.6" ry="4" transform="rotate(-35 10.5 11)"/>
-          <ellipse cx="21.5" cy="11" rx="2.6" ry="4" transform="rotate(35 21.5 11)"/>
-          <ellipse cx="10.8" cy="18.5" rx="2.6" ry="4" transform="rotate(-35 10.8 18.5)"/>
-          <ellipse cx="21.2" cy="18.5" rx="2.6" ry="4" transform="rotate(35 21.2 18.5)"/>
-        </g>
-        <path d="M5 29h22" stroke="#CFE6C3" stroke-width="2.4" stroke-linecap="round"/>
-      </svg>
-    </span>
-    <span>כפר הזהב</span>
-  </div>
-<!-- ברכה ויציאה -->
-  <div class="chip user">
-    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-user" /></svg>
-    <span>שלום, <b>{{ userName() }}</b></span>
-  </div>
+    <!-- מותג -->
+    <div class="brand">
+        <span class="logo">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 29V10" stroke="#F3D47A" stroke-width="2.4" stroke-linecap="round" />
+                <g fill="#F3D47A">
+                    <ellipse cx="16" cy="5.5" rx="2.8" ry="4.2" />
+                    <ellipse cx="10.5" cy="11" rx="2.6" ry="4" transform="rotate(-35 10.5 11)" />
+                    <ellipse cx="21.5" cy="11" rx="2.6" ry="4" transform="rotate(35 21.5 11)" />
+                    <ellipse cx="10.8" cy="18.5" rx="2.6" ry="4" transform="rotate(-35 10.8 18.5)" />
+                    <ellipse cx="21.2" cy="18.5" rx="2.6" ry="4" transform="rotate(35 21.2 18.5)" />
+                </g>
+                <path d="M5 29h22" stroke="#CFE6C3" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+        </span>
+        <span>כפר הזהב</span>
+    </div>
+    <!-- ברכה ויציאה -->
+    <div class="chip user">
+        <svg class="ic" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#i-user" />
+        </svg>
+        <span>שלום, <b>{{ userName() }}</b></span>
+    </div>
 
-  <button type="button" class="chip out" (click)="logout()" title="יציאה">
-    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-logout" /></svg>
-    <span>יציאה</span>
-  </button>
-  <div class="spacer"></div>
+    <button type="button" class="chip out" (click)="logout()" title="יציאה">
+        <svg class="ic" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#i-logout" />
+        </svg>
+        <span>יציאה</span>
+    </button>
+    <div class="spacer"></div>
 
-  <!-- רמה וניסיון -->
-  <div class="chip lvl" title="ניסיון">
-    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-star" /></svg>
-    <span>רמה <b>{{ level() }}</b></span>
-    <div class="xp"><i [style.width.%]="xpPercent()"></i></div>
-    <small>{{ xpText() }}</small>
-  </div>
+    <!-- רמה וניסיון -->
+    <div class="chip lvl" title="ניסיון">
+        <svg class="ic" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#i-star" />
+        </svg>
+        <span>רמה <b>{{ level() }}</b></span>
+        <div class="xp"><i [style.width.%]="xpPercent()"></i></div>
+        <small>{{ xpText() }}</small>
+    </div>
 
-  <!-- מטבעות -->
-  <div class="chip coins" title="מטבעות">
-    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-coin" /></svg>
-    <b>{{ coins() }}</b>
-  </div>
+    <!-- מטבעות -->
+    <div class="chip coins" title="מטבעות">
+        <svg class="ic" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#i-coin" />
+        </svg>
+        <b>{{ coins() }}</b>
+    </div>
 
-  <!-- מחסן -->
-  <a class="chip" routerLink="/village/warehouse" title="המחסן">
-    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-box" /></svg>
-    <b>{{ total() }}</b><span>במחסן</span>
-  </a>
+    <!-- מחסן -->
+    <a class="chip" routerLink="/village/warehouse" title="המחסן">
+        <svg class="ic" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#i-box" />
+        </svg>
+        <b>{{ total() }}</b><span>במחסן</span>
+    </a>
+    <a class="chip" routerLink="/stats" title="סטטיסטיקה והישגים">
+        <svg class="ic" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#i-chart" />
+        </svg>
+        <span>סטטיסטיקה</span>
+    </a>
+    <!-- הזמנות -->
+    <a class="chip" routerLink="/village/orders" title="לוח ההזמנות">
+        <svg class="ic" aria-hidden="true">
+            <use href="assets/icons/sprite.svg#i-scroll" />
+        </svg>
+        <span>הזמנות</span>
+        @if (ordersCount() > 0) {
+        <i class="badge">{{ ordersCount() }}</i>
+        }
+    </a>
 
-  <!-- הזמנות -->
-  <a class="chip" routerLink="/village/orders" title="לוח ההזמנות">
-    <svg class="ic" aria-hidden="true"><use href="assets/icons/sprite.svg#i-scroll" /></svg>
-    <span>הזמנות</span>
-    @if (ordersCount() > 0) {
-      <i class="badge">{{ ordersCount() }}</i>
-    }
-  </a>
 
-  
 </header>

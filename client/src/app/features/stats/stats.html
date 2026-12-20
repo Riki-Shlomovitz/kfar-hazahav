@@ -1,1 +1,54 @@
-<p>stats works!</p>
+<main class="stats">
+    <header class="head">
+        <h1>סטטיסטיקה והישגים</h1>
+        <a class="back" routerLink="/village">חזרה לכפר</a>
+    </header>
+
+    <section class="nums">
+        <div class="num">
+            <b>{{ weekRevenue() | compactNumber }}</b>
+            <span>הכנסות השבוע</span>
+        </div>
+        <div class="num">
+            <b>{{ produced() | compactNumber }}</b>
+            <span>פריטים שיוצרו</span>
+        </div>
+        <div class="num">
+            <b>{{ delivered() | compactNumber }}</b>
+            <span>הזמנות שסופקו</span>
+        </div>
+        <div class="num">
+            <b>{{ level() }}</b>
+            <span>רמה</span>
+        </div>
+    </section>
+    <section class="card">
+        <h2>הכנסות ב-7 הימים האחרונים</h2>
+        <div class="bars">
+            @for (day of days(); track $index) {
+            <div class="bar-col">
+                <span class="val">{{ day.coins }}</span>
+                <div class="track">
+                    <div class="bar" [style.height.%]="barHeight(day.coins)"></div>
+                </div>
+                <span class="lbl">{{ day.label }}</span>
+            </div>
+            }
+        </div>
+    </section>
+</main>
+
+<section class="card">
+  <h2>הישגים</h2>
+  <div class="ach-grid">
+    @for (a of achievements(); track a.title) {
+      <div class="ach" [class.locked]="!a.done">
+        <svg class="ic" aria-hidden="true">
+          <use [attr.href]="'assets/icons/sprite.svg#' + (a.done ? 'i-trophy' : 'i-lock')" />
+        </svg>
+        <b>{{ a.title }}</b>
+        <small>{{ a.hint }}</small>
+      </div>
+    }
+  </div>
+</section>
