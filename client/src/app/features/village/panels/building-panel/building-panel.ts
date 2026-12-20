@@ -6,9 +6,9 @@ import { GameActionsService } from '../../../../core/services/game-actions.servi
 import { ItemId } from '../../../../core/models/item.model';
 import { SlotJob } from '../slot-job/slot-job';
 import { ProductionService } from '../../../../core/services/production.service';
-
+import { ReadyPulse } from '../../../../shared/directives/ready-pulse.directive';
 @Component({
-  imports: [SlotJob],
+  imports: [SlotJob , ReadyPulse],
   selector: 'app-building-panel',
   styleUrl: './building-panel.scss',
   templateUrl: './building-panel.html',

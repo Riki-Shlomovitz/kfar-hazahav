@@ -3,8 +3,9 @@ import { BUILDINGS, ITEMS } from '../../../../core/data/game-config';
 import { BuildingId } from '../../../../core/models/building.model';
 import { ProductionJob } from '../../../../core/models/job.model';
 import { GameClockService } from '../../../../core/services/game-clock.service';
-
+import { ReadyPulse } from '../../../../shared/directives/ready-pulse.directive';
 @Component({
+  imports:[ReadyPulse],
   selector: 'app-slot-job',
   templateUrl: './slot-job.html',
   styleUrl: './slot-job.scss'

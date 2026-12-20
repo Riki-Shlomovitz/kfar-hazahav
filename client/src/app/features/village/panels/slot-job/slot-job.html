@@ -1,5 +1,5 @@
 @if (job) {
-  <div class="slot" [class.done]="isDone()">
+  <div class="slot" [class.done]="isDone()" appReadyPulse [ready]="isDone()">
     <svg class="ico" aria-hidden="true"><use [attr.href]="icon" /></svg>
     <div class="sl-t">
       <b>{{ name }}</b>

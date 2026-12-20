@@ -2,7 +2,7 @@
 <div class="sec-h">
     <h3>בייצור עכשיו</h3>
     @if (readyCount() > 0) {
-    <button type="button" class="btn" (click)="collect()">איסוף ({{ readyCount() }})</button>
+    <button type="button" class="btn" appReadyPulse [ready]="readyCount() > 0" (click)="collect()">איסוף ({{ readyCount() }})</button>
     }
 </div>
 <div class="slots">

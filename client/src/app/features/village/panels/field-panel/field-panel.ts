@@ -78,16 +78,13 @@ export class FieldPanel implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnChanges(): void {
-    console.log('📥 קיבלתי Input: crop =', this.crop);
     this.interaction.setOpenField(this.crop); // מודיעים למפה איזה שדה פתוח
   }
 
   ngOnInit(): void {
-    console.log('🟢 FieldPanel נוצר');
   }
 
   ngOnDestroy(): void {
-    console.log('🔴 FieldPanel נמחק');
     this.interaction.setOpenField(null);
   }
 
