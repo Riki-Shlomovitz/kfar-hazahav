@@ -9,6 +9,7 @@ import { BUILDINGS, CROPS, ITEMS } from '../../../../core/data/game-config'; @Co
 })
 export class TreeNeeds {
   @Input({ required: true }) node!: NeedNode;
+  
   name(): string {
     return ITEMS[this.node.item].name;
   }

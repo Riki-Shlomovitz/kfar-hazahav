@@ -1,0 +1,26 @@
+<button type="button" class="chat-btn" (click)="toggle()" [attr.aria-expanded]="open()">
+    {{ open() ? 'סגירה' : 'עוזר' }}
+</button>
+
+@if (open()) {
+<section class="chat" aria-label="צ'אט עם העוזר">
+    <h2>העוזר של הכפר</h2>
+
+    <div class="messages" aria-live="polite">
+        @for (message of messages(); track $index) {
+        <p class="msg" [class.user]="message.from === 'user'">{{ message.text }}</p>
+        } @empty {
+        <p class="hint">אפשר לשאול מה חסר להזמנה, או מה כדאי להכין עכשיו.</p>
+        }
+        @if (waiting()) {
+        <p class="msg">חושב...</p>
+        }
+    </div>
+
+    <form class="write" (ngSubmit)="send()">
+        <input name="text" [(ngModel)]="text" maxlength="500" autocomplete="off" placeholder="כתבי הודעה..."
+            aria-label="הודעה לעוזר" />
+        <button type="submit" [disabled]="!text().trim()">שליחה</button>
+    </form>
+</section>
+}

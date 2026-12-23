@@ -6,11 +6,13 @@ import { Order } from '../../../../core/models/order.model';
 import { TreeNeeds } from '../tree-needs/tree-needs';
 import { TimeLeftPipe } from '../../../../shared/pipes/time-left.pipe';
 import { GAME_RULES } from '../../../../core/data/game-config';
+
 @Component({
   imports: [OrderCard, TreeNeeds, TimeLeftPipe], selector: 'app-order-panel',
   templateUrl: './order-panel.html',
   styleUrl: './order-panel.scss'
 })
+
 export class OrderPanel {
   private readonly orders = inject(OrdersService);
   private readonly actions = inject(GameActionsService);
@@ -31,10 +33,11 @@ export class OrderPanel {
   isReady(id: string): boolean {
     return this.orders.shippable().includes(id);
   }
-
+  /**               **/
   ship(id: string): void {
     this.actions.run({ type: 'ship', orderId: id });
   }
+
   /** האם קבלת ההזמנות מושהית */
   paused(): boolean {
     return this.orders.paused();

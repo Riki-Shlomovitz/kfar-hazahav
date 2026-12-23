@@ -30,7 +30,6 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
 async function start(): Promise<void> {
   await connectDb();
   app.listen(config.port, () => {
-    console.log(`השרת רץ: http://127.0.0.1:${config.port}`);
   });
 }
 

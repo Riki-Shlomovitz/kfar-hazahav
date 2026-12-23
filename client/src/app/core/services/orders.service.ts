@@ -51,8 +51,9 @@ export class OrdersService {
         this._pausedLeftMs.set(state.pausedLeftMs);
         this.catchUp();
     }
+
     /* ---------- חלק 2: מה אפשר לשלוח ---------- */
-    /** מזהי ההזמנות שיש במחסן את כל הפריטים שלהן. filter ואחריו map */
+    /** מזהי ההזמנות שיש  את כל הפריטים שלהן. filter ואחריו map */
     readonly shippable = computed<string[]>(() => {
         return this._orders().filter(order => this.inventory.has(order.items)).map(order => order.id)
     })
@@ -204,7 +205,7 @@ export class OrdersService {
 
     /** בטעינה: מוסיפה הזמנות שהיו אמורות להגיע בזמן שהשחקנית לא הייתה באתר */
     private catchUp(): void {
-        if (this._paused()) return;               // בהשהיה לא מוסיפים
+        if (this._paused()) return; // בהשהיה לא מוסיפים
 
         const now = Date.now();
         let at = this._nextOrderAt();

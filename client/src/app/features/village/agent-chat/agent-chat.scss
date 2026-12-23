@@ -1,0 +1,91 @@
+/* inset-inline-end בעברית = צד שמאל. הכפתור יושב מעל כפתורי הזום */
+.chat-btn {
+    position: fixed;
+    bottom: 190px;
+    inset-inline-end: 16px;
+    z-index: 24;
+    height: 48px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 14px;
+    background: #2F6B3F;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.chat {
+    position: fixed;
+    top: 76px;
+    bottom: 100px;
+    inset-inline-end: 96px;
+    width: 320px;
+    z-index: 24;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 253, 248, .97);
+    border-radius: 28px;
+    box-shadow: 0 22px 50px rgba(20, 30, 10, .28);
+}
+
+
+.messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.msg {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 16px;
+    max-width: 85%;
+    align-self: flex-end;
+    background: #F2EAD3;
+    overflow-wrap: anywhere;
+
+    &.user {
+        align-self: flex-start;
+        background: #E8F3DF;
+    }
+}
+
+.hint {
+    color: #6E6A57;
+}
+
+.write {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+
+    input {
+        flex: 1;
+        min-width: 0;
+        height: 44px;
+        padding: 0 12px;
+        border: 1.5px solid #D9CFB0;
+        border-radius: 12px;
+        font: inherit;
+    }
+
+    button {
+        height: 44px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 12px;
+        background: #2F6B3F;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+
+        &:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+    }
+}

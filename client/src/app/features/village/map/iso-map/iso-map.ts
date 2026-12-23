@@ -37,8 +37,8 @@ interface Cloud { el: SVGGElement; shadow: SVGGElement; x: number; y: number; si
 interface PointerDown { x: number; y: number; camX: number; camY: number; moved: boolean; target: Element; }
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
-const SVG_NS = 'http://www.w3.org/2000/svg';
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
 /**
  * רכיב המפה: מצייר את הכפר ומטפל בגלגלת, בגרירה ובלחיצות.
  *
