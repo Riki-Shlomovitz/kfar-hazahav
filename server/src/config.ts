@@ -14,5 +14,7 @@ export const config = {
   jwtSecret: process.env.JWT_SECRET ?? 'dev-secret-change-me',
 
   /** כמה זמן טוקן תקף (לפי האפיון: 7 ימים) */
-  jwtExpiresIn: '7d'
+  jwtExpiresIn: '7d',
+
+  agentUrl: process.env.AGENT_URL ?? 'http://127.0.0.1:8000',
 } as const;
