@@ -197,3 +197,56 @@ def group_jobs(jobs, config):
         groups[key]["count"] += 1
         groups[key]["profit"] += job["profit"]
     return list(groups.values())
+
+
+def plan_for_orders(village, config):
+    """מחזירה מה אפשר להכין עכשיו כדי לעזור להזמנות. ההזמנה שמשלמת הכי הרבה קודמת."""
+    stock = dict(village["inventory"])
+    slots = free_slots(village, config)
+    queued = items_in_queues(village, config)
+    makers = {recipe["output"]: (b, i, recipe) for b, i, recipe in all_recipes(config)}
+    jobs = []
+
+    def need(item, qty):
+        """דואגת לפריט אחד: לוקחת ממה שיש, ומוסיפה לתוכנית את מה שאפשר להכין."""
+        for source in (stock, queued):
+            taken = min(source.get(item, 0), qty)
+            if taken > 0:
+                source[item] -= taken
+                qty -= taken
+        if qty == 0 or item not in makers:
+            return
+
+        building_id, index, recipe = makers[item]
+        made = 0
+        for _ in range(math.ceil(qty / recipe["amount"])):
+            if slots[building_id] > 0 and can_make(recipe, stock):
+                use_inputs(recipe, stock)
+                slots[building_id] -= 1
+                made += recipe["amount"]
+                jobs.append({"building": building_id, "recipe": index,
+                             "output": item, "profit": recipe_profit(recipe, config)})
+            else:
+                for input_item, input_qty in recipe["inputs"].items():
+                    need(input_item, input_qty)
+        if made > qty:
+            queued[item] = queued.get(item, 0) + made - qty
+
+    for order in sorted(village["orders"], key=lambda o: o["coins"], reverse=True):
+        for item, qty in order["items"].items():
+            need(item, qty)
+    return jobs
+
+
+def still_to_harvest(village, config):
+    """מחזירה כמה צריך לקצור מכל גידול, כדי להשלים את כל ההזמנות ביחד."""
+    all_items = {}
+    for order in village["orders"]:
+        for item, qty in order["items"].items():
+            all_items[item] = all_items.get(item, 0) + qty
+
+    result = {}
+    for step in order_steps(all_items, village, config):
+        if step["kind"] == "harvest":
+            result[step["name"]] = result.get(step["name"], 0) + step["qty"]
+    return result
